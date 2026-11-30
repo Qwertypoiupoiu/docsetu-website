@@ -58,10 +58,30 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
  .hero h1{font-size:25px}
  .card{padding:14px}
 }
+ 
+/* ===== DocSetu Customer Experience v2 (customer-only; admin/staff/public styles untouched) ===== */
+.customer-home-panel{max-width:760px;margin:14px auto 26px;background:#fff;border:1px solid #e5edf7;border-radius:22px;overflow:visible;box-shadow:0 8px 28px #17365d0b;padding:0 16px 18px}
+.customer-topbar{height:68px;display:flex;align-items:center;justify-content:space-between;position:relative;border-bottom:1px solid #edf1f7}
+.brand-lockup{order:2;display:flex;align-items:center;gap:9px;text-align:right}.brand-lockup svg{width:39px;height:39px}.brand-lockup strong{display:block;font-size:20px;color:#17365D;letter-spacing:-.5px}.brand-lockup small{display:block;font-size:10px;color:#77869b;margin-top:2px}
+.customer-menu-trigger{order:1;width:40px;height:40px;border-radius:13px;background:#f1f6fc;color:#17365d;font-size:25px;padding:0;line-height:1}
+.customer-menu{position:absolute;z-index:20;left:0;right:auto;top:58px;width:220px;background:#fff;border:1px solid #e2eaf4;border-radius:15px;padding:7px;box-shadow:0 14px 35px #17365d24;max-height:70vh;overflow:auto}
+.customer-menu button{display:block;width:100%;text-align:left;background:#fff;color:#253650;padding:11px 12px;border-radius:9px}.customer-menu button:hover{background:#f1f6fc}
+.customer-welcome{margin:14px -16px 0;padding:22px 20px 20px;background:linear-gradient(135deg,#f1f6fc 0%,#fff 75%);border-radius:0 0 20px 20px}
+.welcome-kicker,.customer-section-heading small,.customer-updates-card small{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#E99455;margin:0 0 7px;display:block}
+.customer-welcome h1{font-size:27px;line-height:1.15;color:#17365D;margin:0 0 6px}.customer-welcome>p:not(.welcome-kicker){margin:0 0 17px;color:#65748a;font-size:14px}
+.customer-search-wrap{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #dce6f2;border-radius:13px;padding:0 12px;box-shadow:0 3px 12px #17365d08}.customer-search-wrap span{font-size:24px;color:#2861A8}.customer-search-wrap input{border:0!important;box-shadow:none!important;margin:0!important;padding:14px 0!important;outline:none;font-size:14px}
+.customer-primary-cta{margin-top:13px;width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#2861A8;color:#fff;border-radius:13px;font-weight:700}.customer-primary-cta span{font-size:19px}
+.customer-section-heading{display:flex;justify-content:space-between;align-items:end;margin:22px 0 12px}.customer-section-heading h2{font-size:18px;margin:0;color:#17365D}.customer-section-heading>span{font-size:11px;color:#8290a2}.customer-text-button{background:transparent;color:#2861A8;padding:4px;font-size:12px}
+.customer-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.customer-category-grid button{background:#fff;color:#17365D;border:1px solid #e5edf6;border-radius:14px;padding:13px 5px;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:88px}.customer-category-grid b{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f1f6fc;color:#2861A8;font-size:19px}.customer-category-grid span{font-size:11px;font-weight:700;text-align:center}
+.customer-home-orders{display:grid;gap:8px}.customer-mini-order{border:1px solid #e6edf5;border-radius:13px;padding:11px 12px;background:#fff}.customer-mini-order-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.customer-mini-order strong{font-size:13px;color:#17365D}.customer-mini-order p{font-size:11px;color:#78869a;margin:5px 0}.customer-mini-order .status{font-size:10px;padding:4px 8px}.customer-mini-order button{font-size:11px;padding:7px 10px;border-radius:8px}.customer-progress{height:5px;background:#e9eff6;border-radius:8px;overflow:hidden;margin:8px 0 6px}.customer-progress>span{display:block;height:100%;background:#2861A8;border-radius:8px}
+.customer-updates-card{display:flex;align-items:center;gap:11px;background:#17365D;color:#fff;border-radius:15px;padding:14px;margin-top:19px;cursor:pointer}.updates-icon{width:38px;height:38px;border-radius:12px;background:#E99455;display:grid;place-items:center;font-size:20px;flex:none}.customer-updates-card>div:nth-child(2){flex:1}.customer-updates-card small{color:#f4bd91;margin-bottom:4px}.customer-updates-card strong{display:block;font-size:13px}.customer-updates-card p{font-size:10px;color:#d6e2f2;margin:4px 0 0}.customer-updates-card>span{font-size:20px}.customer-support-strip{margin-top:12px;width:100%;display:flex;align-items:center;gap:10px;background:#f1f6fc;color:#17365D;text-align:left;padding:12px;border-radius:13px}.customer-support-strip>span:first-child{width:34px;height:34px;border-radius:50%;background:#dceafa;display:grid;place-items:center;color:#2861A8}.customer-support-strip>span:nth-child(2){flex:1}.customer-support-strip strong,.customer-support-strip small{display:block}.customer-support-strip strong{font-size:12px}.customer-support-strip small{font-size:10px;color:#718096;margin-top:3px}.customer-support-strip>b{font-size:11px;color:#2861A8}
+.customer-order-detail{margin-top:9px;padding-top:9px;border-top:1px solid #edf1f6}.customer-timeline-row{display:flex;gap:8px;font-size:11px;color:#58677d;margin:8px 0}.customer-timeline-dot{width:8px;height:8px;background:#16834a;border-radius:50%;margin-top:3px;flex:none}.customer-order-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.customer-order-actions button{font-size:11px;padding:8px 10px}
+@media(max-width:480px){.customer-home-panel{margin:8px -5px 20px;border-radius:18px;padding:0 13px 14px}.customer-welcome{margin-left:-13px;margin-right:-13px;padding:20px 15px}.customer-category-grid{gap:7px}.customer-category-grid button{min-height:82px}.customer-welcome h1{font-size:24px}}
+
 </style>
 </head>
 
-<body>
+ <body>
 <header>
  <div>
   <h2>DocSetu</h2>
@@ -120,10 +140,56 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 </section>
 
 <section id="customerView" class="hidden">
- <div class="card">
+ <section id="customerHomePanel" class="customer-home-panel">
+  <div class="customer-topbar">
+   <div class="brand-lockup">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h17l10 10v27H11z" fill="#fff" stroke="#2861A8" stroke-width="2.5"/><path d="M28 5v11h10" fill="none" stroke="#E99455" stroke-width="2.5"/><path d="M17 24h15M17 30h15M17 36h10" stroke="#2861A8" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#E99455"/><path d="m32.5 36 2.3 2.3 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><strong>DocSetu</strong><small>Your Documents. Our Assistance.</small></div>
+   </div>
+   <button class="customer-menu-trigger" onclick="toggleCustomerMenu()" aria-label="Customer menu">⋮</button>
+   <div id="customerMenu" class="customer-menu hidden">
+    <button onclick="showCustomerSection('home')">⌂ Home</button>
+    <button onclick="showCustomerSection('new')">＋ New Enquiry</button>
+    <button onclick="showCustomerSection('mine')">My Enquiries</button>
+    <button onclick="showCustomerSection('payments')">My Payments</button>
+    <button onclick="showCustomerSection('orders')">My Orders</button>
+    <button onclick="showCustomerSection('locker')">Document Locker</button>
+    <button onclick="showCustomerSection('profile')">My Profile</button>
+    <button onclick="showCustomerSection('referrals')">My Referrals</button>
+    <button onclick="showCustomerSection('timeline')">Order Timeline</button>
+    <button onclick="showCustomerSection('updates')">Latest Updates</button>
+    <button onclick="openDocSetuWhatsApp()">WhatsApp Support</button>
+    <button onclick="logout()">Logout</button>
+   </div>
+  </div>
+  <div class="customer-welcome">
+   <p class="welcome-kicker">WELCOME TO DOCSETU</p>
+   <h1 id="customerGreeting">Namaste!</h1>
+   <p>Documents ka kaam, ab aasaan.</p>
+   <div class="customer-search-wrap"><span>⌕</span><input id="customerServiceSearch" type="search" placeholder="Kaunsi service chahiye? Search karein..." oninput="filterCustomerServices()"></div>
+   <button class="customer-primary-cta" onclick="showCustomerSection('new')">Mera Kaam Shuru Karein <span>→</span></button>
+  </div>
+  <div class="customer-section-heading"><div><small>QUICK ACCESS</small><h2>Popular Services</h2></div><span>Apni service chunein</span></div>
+  <div id="customerCategoryGrid" class="customer-category-grid">
+   <button onclick="chooseCustomerCategory('PAN')"><b>▤</b><span>PAN Card</span></button>
+   <button onclick="chooseCustomerCategory('Aadhaar')"><b>▣</b><span>Aadhaar</span></button>
+   <button onclick="chooseCustomerCategory('Family ID')"><b>⌂</b><span>Family ID / PPP</span></button>
+   <button onclick="chooseCustomerCategory('Certificate')"><b>▧</b><span>Certificates</span></button>
+   <button onclick="chooseCustomerCategory('Job')"><b>▤</b><span>Job Forms</span></button>
+   <button onclick="chooseCustomerCategory('Education')"><b>✎</b><span>Education</span></button>
+  </div>
+  <div class="customer-section-heading"><div><small>YOUR WORK</small><h2>Mere Chal Rahe Kaam</h2></div><button class="customer-text-button" onclick="showCustomerSection('orders')">Sabhi dekhein →</button></div>
+  <div id="customerHomeOrders" class="customer-home-orders"><p class="muted">Aapke orders load ho rahe hain...</p></div>
+  <div class="customer-updates-card" onclick="showCustomerSection('updates')">
+   <div class="updates-icon">✦</div><div><small>DOCSETU UPDATE CENTER</small><strong>Latest Government Updates</strong><p>Yojana, jobs, forms aur important last dates ek jagah.</p></div><span>→</span>
+  </div>
+  <button class="customer-support-strip" onclick="openDocSetuWhatsApp()"><span>◉</span><span><strong>Need help?</strong><small>DocSetu Support se WhatsApp par baat karein</small></span><b>Chat →</b></button>
+ </section>
+ <section id="customerUpdatesPanel" class="card hidden"><h2>Latest Government Updates</h2><p class="muted">Official sources se verify ki gayi schemes, jobs aur forms yahan publish honge. Abhi Updates Center ka database/admin publishing module connect karna baaki hai; isliye koi unverified update display nahi ki ja rahi.</p><button class="secondary" onclick="showCustomerSection('home')">← Home</button></section>
+ <div class="card hidden">
   <h2>Customer Dashboard</h2>
   <p id="customerEmail" class="muted"></p>
-  <div class="tabs">
+  <div class="tabs hidden">
    <button onclick="customerTab('new')">New Enquiry</button>
    <button class="secondary" onclick="customerTab('mine')">My Enquiries</button>
    <button class="secondary" onclick="customerTab('payments')">My Payments</button>
@@ -134,8 +200,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
    <button class="success" onclick="openDocSetuWhatsApp()">WhatsApp Support</button>
   </div>
  </div>
-
-  <div class="card">
+ <div id="customerLockerBox" class="card hidden">
   <h3>My Document Locker</h3>
   <div id="lockerMessage" class="message"></div>
 
@@ -218,7 +283,7 @@ style="display:none;">
   <p id="profileMessage"></p>
  </div>
  
- <div id="newEnquiryBox" class="card">
+ <div id="newEnquiryBox" class="card hidden">
   <h3>New Enquiry</h3>
   <div id="enquiryMessage" class="message"></div>
   <label>Service</label>
@@ -372,8 +437,8 @@ style="display:none;">
   </select>
 
   <label>Staff Phone Number</label>
-  <input id="addStaffPhone" type="tel" maxlength="15"
-         placeholder="Mobile number">
+  <input id="addStaffPhone" type="tel" maxlength="15" required
+         placeholder="10-digit mobile number">
 
   <label>Commission Percentage (%)</label>
   <input id="addStaffCommission" type="number"
@@ -638,8 +703,7 @@ async function updatePassword(){
  if(error)msg("resetMessage",error.message,true);
  else msg("resetMessage","Password successfully update ho gaya.");
 }
-
-async function logout(){
+ async function logout(){
  const {error}=await db.auth.signOut();
  if(error){alert(error.message);return}
  currentUser=null;currentRole="customer";
@@ -672,10 +736,13 @@ async function loadUserProfile(){
    return;
   }
   el("customerEmail").textContent=currentUser.email;
+  el("customerGreeting").textContent="Namaste, "+(data?.full_name||currentUser.user_metadata?.full_name||"Customer")+"!";
   show("customerView");
+  hideCustomerPanels();
+  el("customerHomePanel").classList.remove("hidden");
   await loadServices();
   await loadLockerDocuments();
-  customerTab("new");
+  await loadCustomerHomeOrders();
  }
 }
 
@@ -686,7 +753,7 @@ function openDashboard(){
  }else if(currentRole==="staff"){
   show("staffView");loadStaffDashboard();
  }else{
-  show("customerView");loadServices();
+  show("customerView");hideCustomerPanels();el("customerHomePanel").classList.remove("hidden");loadServices();loadCustomerHomeOrders();
  }
 }
 
@@ -702,12 +769,15 @@ async function loadServices(){
   allServices.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} - ${money(s.price)}</option>`).join("");
 }
 
+el("serviceSelect")?.addEventListener("change",()=>renderSmartChecklist(el("serviceSelect").value));
 async function submitEnquiry(){
  if(!currentUser){showAuth();return}
  const service=el("serviceSelect").value;
  const phone=el("customerPhone").value.trim();
- const description=el("enquiryDetails").value.trim();
- if(!service||!phone||!description){msg("enquiryMessage","Saari details bharein.",true);return}
+ let description=el("enquiryDetails").value.trim();
+ const checkedDocs=[...document.querySelectorAll(".smart-doc-check:checked")].map(x=>x.value);
+ if(checkedDocs.length)description+=(description?"\n\n":"")+"Customer-confirmed documents: "+checkedDocs.join(", ");
+ if(!service||!phone||!description){msg("enquiryMessage","Service, mobile aur details bharein.",true);return}
  if(!/^[0-9]{10}$/.test(phone)){msg("enquiryMessage","Sahi 10 digit mobile number enter karein.",true);return}
  msg("enquiryMessage","Enquiry submit ho rahi hai...");
  const {error}=await db.from("enquiries").insert({
@@ -720,36 +790,11 @@ async function submitEnquiry(){
  msg("enquiryMessage","Aapki enquiry successfully submit ho gayi.");
  }
  async function loadCustomerOrders(){
- const box=el("customerOrders");
- box.textContent="Orders load ho rahe hain...";
-
- const {data,error}=await db
-  .from("orders")
-  .select("id,service_name,amount,payment_status,work_status,created_at")
-  .eq("user_id",currentUser.id)
-  .order("created_at",{ascending:false});
-
- if(error){
-  box.textContent="Error: "+error.message;
-  return;
- }
-
- const orders=data||[];
-
- if(!orders.length){
-  box.innerHTML="<p>Abhi koi order nahi hai.</p>";
-  return;
- }
-
- box.innerHTML=orders.map(o=>`
-  <div class="service">
-   <strong>${esc(o.service_name||"Service")}</strong>
-   <p>Amount: ₹${Number(o.amount||0).toFixed(2)}</p>
-   <p>Payment: ${esc(o.payment_status||"Unpaid")}</p>
-   <p>Work Status: ${esc(o.work_status||"Pending")}</p>
-   <p>Date: ${o.created_at?new Date(o.created_at).toLocaleString("en-IN"):"—"}</p>
-  </div>
- `).join("");
+ const box=el("customerOrders");box.textContent="Orders load ho rahe hain...";
+ const {data,error}=await db.from("orders").select("id,service_name,amount,payment_status,work_status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){box.textContent="Error: "+error.message;return;}
+ const orders=data||[];if(!orders.length){box.innerHTML="<p>Abhi koi order nahi hai.</p>";return;}
+ box.innerHTML=orders.map(o=>{const st=(o.work_status||"pending").toLowerCase();const pct=st.includes("completed")?100:st.includes("progress")?65:st.includes("assigned")?40:st.includes("waiting")?55:15;return `<div class="customer-mini-order" data-order-id="${esc(o.id)}"><div class="customer-mini-order-top"><strong>${esc(o.service_name||"Service")}</strong><span class="status">${esc((o.work_status||"Pending").replaceAll("_"," "))}</span></div><p>Order ID: ${esc(o.id)}</p><p>${money(o.amount)} · Payment: ${esc(o.payment_status||"unpaid")}</p><div class="customer-progress"><span style="width:${pct}%"></span></div><p>${o.created_at?new Date(o.created_at).toLocaleString("en-IN"):""}</p><div class="customer-order-actions"><button onclick="showOrderDetails('${esc(o.id)}')">Track Details</button><button class="secondary" onclick="repeatOrder('${esc(o.service_name)}')">Repeat Service</button></div></div>`}).join("");
 }
 
 function openDocSetuWhatsApp(){
@@ -803,9 +848,8 @@ function openDocSetuWhatsApp(){
   document.getElementById("profileFullName").value=data?.full_name || "";
   document.getElementById("profilePhone").value=data?.phone || "";
   document.getElementById("profileMessage").textContent="";
-}
-
-async function saveCustomerProfile(){
+  }
+ async function saveCustomerProfile(){
   if(!currentUser || !db) return;
 
   const full_name=document.getElementById("profileFullName").value.trim();
@@ -1044,9 +1088,8 @@ function customerTab(tab){
    <p>Fee: <strong>${money(item.fee)}</strong></p>
    <small class="muted">${new Date(item.created_at).toLocaleString("en-IN")}</small>
   </div>`).join("");
-}
-
-async function loadCustomerPayments(){
+ }
+ async function loadCustomerPayments(){
  const box=el("customerPayments");box.textContent="Loading...";
  const [enqRes,payRes,setRes]=await Promise.all([
   db.from("enquiries").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
@@ -1065,7 +1108,7 @@ async function loadCustomerPayments(){
   const p=customerPaymentRecords.find(x=>x.enquiry_id===enq.id);
   let action="";
   if(Number(enq.fee)>0){
-   if(p&&p.status==="Verified")action='<p><span class="status">Payment Verified</span></p>';
+   if(p&&p.status==="Verified")action=`<p><span class="status">Payment Verified</span></p><button class="secondary" onclick="downloadPaymentReceipt('${esc(p.id)}')">Download Receipt</button>`;
    else if(p&&p.status==="Pending")action='<p><span class="status">Payment Pending Verification</span></p>';
    else action=`<button onclick="startPayment('${esc(enq.id)}')">${p&&p.status==="Rejected"?"Pay Again":"Pay Now"}</button>`;
   }else{
@@ -1247,9 +1290,9 @@ async function savePaymentSettings(){
  }
 
  box.innerHTML=html;
-}
-
-async function reviewPayment(id,status){
+ }
+ 
+ async function reviewPayment(id,status){
  const note=el("note_"+id)?.value.trim()||"";
 
  if(!confirm("Payment ko "+status+" karna hai?"))return;
@@ -1495,9 +1538,8 @@ async function saveStaffCommission(staffId){
  if(error){alert("Commission save nahi hua: "+error.message);return}
  alert("Commission percentage save ho gaya.");
  loadStaffMembers();
-}
-
-async function loadBulkOrders(){
+ }
+ async function loadBulkOrders(){
  const box=el("bulkOrdersList"); box.textContent="Orders load ho rahe hain...";
  const [{data:orders,error:oerr},{data:tasks,error:terr}] = await Promise.all([
   db.from("orders").select("id,service_name,amount,work_status,created_at").order("created_at",{ascending:true}),
@@ -1613,8 +1655,9 @@ async function recordStaffPayout(){
  const {error}=await db.rpc("admin_record_staff_payout",{input_staff_id:staffId,input_amount:amount,input_method:method,input_reference:el("payoutReference").value.trim()||null,input_remarks:el("payoutRemarks").value.trim()||null});
  if(error){msg("staffFinanceMessage",error.message,true);return}
  msg("staffFinanceMessage","Staff payment successfully record ho gayi."); el("payoutAmount").value="";el("payoutReference").value="";el("payoutRemarks").value="";await loadStaffFinanceAdmin();
-}
-async function addStaffAdjustment(){
+ }
+ 
+ async function addStaffAdjustment(){
  const staffId=el("adjustStaffSelect").value,amount=Number(el("adjustAmount").value),note=el("adjustNote").value.trim();
  if(!staffId||!Number.isFinite(amount)||amount===0||!note){alert("Staff, non-zero amount aur reason zaroori hain.");return}
  const {error}=await db.rpc("admin_add_staff_adjustment",{input_staff_id:staffId,input_amount:amount,input_note:note});
@@ -2145,8 +2188,8 @@ async function loadLockerDocuments(){
  }
 
  window.open(data.signedUrl,"_blank");
-}
-
+ }
+ 
 async function deleteLockerDocument(name){
  if(!confirm("Kya aap ye document delete karna chahte hain?"))return;
 
@@ -2245,6 +2288,98 @@ async function loadAdminLockerDocuments(){
 
  box.innerHTML=html;
 }
+
+// ===== DocSetu Customer Home v2 =====
+function toggleCustomerMenu(){el("customerMenu")?.classList.toggle("hidden")}
+function closeCustomerMenu(){el("customerMenu")?.classList.add("hidden")}
+function hideCustomerPanels(){
+ const ids=["customerHomePanel","customerUpdatesPanel","newEnquiryBox","myEnquiriesBox","customerPaymentsBox","customerOrdersBox","makePaymentBox","customerLockerBox","customerProfileBox","customerReferralBox","orderTimelineBox"];
+ ids.forEach(id=>{const n=el(id);if(n)n.classList.add("hidden")});
+ closeCustomerMenu();
+}
+function showCustomerSection(section){
+ hideCustomerPanels();
+ const map={home:"customerHomePanel",updates:"customerUpdatesPanel",new:"newEnquiryBox",mine:"myEnquiriesBox",payments:"customerPaymentsBox",orders:"customerOrdersBox",locker:"customerLockerBox",profile:"customerProfileBox",referrals:"customerReferralBox",timeline:"orderTimelineBox"};
+ const target=el(map[section]||"customerHomePanel");if(target)target.classList.remove("hidden");
+ if(section==="home")loadCustomerHomeOrders();
+ if(section==="new"){loadServices();}
+ if(section==="mine")loadMyEnquiries();
+ if(section==="payments")loadCustomerPayments();
+ if(section==="orders")loadCustomerOrders();
+ if(section==="locker")loadLockerDocuments();
+ if(section==="profile")openCustomerProfile();
+ if(section==="referrals")openReferralDashboard();
+ if(section==="timeline")openOrderTimeline();
+ if(section==="updates")closeCustomerMenu();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function filterCustomerServices(){
+ const q=(el("customerServiceSearch")?.value||"").trim().toLowerCase();
+ const hits=(allServices||[]).filter(s=>(s.name+" "+(s.description||"")).toLowerCase().includes(q));
+ const box=el("customerCategoryGrid");if(!box)return;
+ if(q){box.innerHTML=hits.length?hits.slice(0,12).map(s=>`<button onclick="selectServiceForEnquiry('${esc(s.name).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}')"><b>▤</b><span>${esc(s.name)}</span><small>${money(s.price)}</small></button>`).join(""):`<p class="muted">Koi matching service nahi mili.</p>`;}
+ else{box.innerHTML=`<button onclick="chooseCustomerCategory('PAN')"><b>▤</b><span>PAN Card</span></button><button onclick="chooseCustomerCategory('Aadhaar')"><b>▣</b><span>Aadhaar</span></button><button onclick="chooseCustomerCategory('Family ID')"><b>⌂</b><span>Family ID / PPP</span></button><button onclick="chooseCustomerCategory('Certificate')"><b>▧</b><span>Certificates</span></button><button onclick="chooseCustomerCategory('Job')"><b>▤</b><span>Job Forms</span></button><button onclick="chooseCustomerCategory('Education')"><b>✎</b><span>Education</span></button>`;}
+}
+function chooseCustomerCategory(term){
+ const input=el("customerServiceSearch");if(input)input.value=term;filterCustomerServices();
+ const hits=(allServices||[]).filter(s=>(s.name+" "+(s.description||"")).toLowerCase().includes(term.toLowerCase()));
+ if(hits.length===1)selectServiceForEnquiry(hits[0].name);
+}
+function selectServiceForEnquiry(name){
+ showCustomerSection("new");
+ const select=el("serviceSelect");if(select){select.value=name;select.dispatchEvent(new Event("change"));}
+ renderSmartChecklist(name);
+}
+function renderSmartChecklist(serviceName){
+ const old=el("smartChecklist");if(old)old.remove();
+ const name=(serviceName||"").toLowerCase();
+ let docs=["Aadhaar Card","Mobile Number","Recent Passport Size Photo"];
+ if(name.includes("pan"))docs=["Aadhaar Card","Photo","Signature","Mobile Number","Email ID"];
+ else if(name.includes("aadhaar"))docs=["Aadhaar Number","Registered Mobile Number","Supporting Address/Identity Proof"];
+ else if(name.includes("family")||name.includes("ppp")||name.includes("parivar"))docs=["Family ID / PPP Number","Head of Family Aadhaar","Registered Mobile Number","Relevant supporting document"];
+ else if(name.includes("certificate")||name.includes("income")||name.includes("caste")||name.includes("residence")||name.includes("domicile"))docs=["Aadhaar Card","Family ID / PPP","Address Proof","Income/Caste supporting proof (if applicable)"];
+ else if(name.includes("job")||name.includes("form")||name.includes("recruit"))docs=["Aadhaar Card","Photo","Signature","Educational Certificates","Category Certificate (if applicable)"];
+ else if(name.includes("education")||name.includes("admission")||name.includes("scholarship"))docs=["Aadhaar Card","Previous Class Marksheet","Photo","Bank Details","Category/Income Certificate (if applicable)"];
+ const wrap=document.createElement("div");wrap.id="smartChecklist";wrap.className="notice";
+ wrap.innerHTML='<strong>Document Checklist (please confirm)</strong><p class="muted" style="font-size:12px">Ye general checklist hai. Exact documents department/service ke rules ke hisaab se badal sakte hain.</p>'+docs.map((d,i)=>`<label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:500"><input type="checkbox" class="smart-doc-check" value="${esc(d)}" style="width:auto;margin:0">${esc(d)}</label>`).join("");
+ const details=el("enquiryDetails");details?.parentNode.insertBefore(wrap,details);
+}
+async function loadCustomerHomeOrders(){
+ const box=el("customerHomeOrders");if(!box||!currentUser)return;box.innerHTML='<p class="muted">Orders load ho rahe hain...</p>';
+ const {data,error}=await db.from("orders").select("id,service_name,amount,payment_status,work_status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(3);
+ if(error){box.textContent="Orders load nahi hue: "+error.message;return;}
+ if(!data?.length){box.innerHTML=`<div class="customer-mini-order"><p>Abhi koi order nahi hai. Apna pehla kaam shuru karein.</p><button onclick="showCustomerSection('new')">New Enquiry</button></div>`;return;}
+ box.innerHTML=data.map(o=>{const st=(o.work_status||"pending").toLowerCase();const pct=st.includes("completed")?100:st.includes("progress")?65:st.includes("assigned")?40:st.includes("waiting")?55:15;return `<div class="customer-mini-order"><div class="customer-mini-order-top"><strong>${esc(o.service_name||"Service")}</strong><span class="status">${esc((o.work_status||"Pending").replaceAll("_"," "))}</span></div><p>Order #${esc(o.id.slice(0,8))} · ${money(o.amount)} · ${o.created_at?new Date(o.created_at).toLocaleDateString("en-IN"):""}</p><div class="customer-progress"><span style="width:${pct}%"></span></div><div class="customer-order-actions"><button onclick="showCustomerSection('orders');showOrderDetails('${esc(o.id)}')">Track order</button><button class="secondary" onclick="repeatOrder('${esc(o.service_name)}')">Repeat service</button></div></div>`}).join("");
+}
+async function showOrderDetails(orderId){
+ let parent=el("customerOrders")?.querySelector(`[data-order-id="${CSS.escape(orderId)}"]`);
+ if(!parent){await loadCustomerOrders();parent=el("customerOrders")?.querySelector(`[data-order-id="${CSS.escape(orderId)}"]`);}
+ if(!parent)return;
+ const existing=parent.querySelector(".customer-order-detail");if(existing){existing.classList.toggle("hidden");return;}
+ const card=document.createElement("div");card.className="customer-order-detail";card.textContent="Timeline load ho rahi hai...";parent.appendChild(card);
+ const {data,error}=await db.from("order_status_history").select("status,note,created_at").eq("order_id",orderId).order("created_at",{ascending:true});
+ if(error){card.textContent="Timeline: "+error.message;return;}
+ card.innerHTML=data?.length?data.map(e=>`<div class="customer-timeline-row"><span class="customer-timeline-dot"></span><span><strong>${esc(e.status)}</strong><br>${esc(e.note||"")}<br><small>${new Date(e.created_at).toLocaleString("en-IN")}</small></span></div>`).join(""):'<p class="muted">Abhi timeline event available nahi hai.</p>';
+ card.innerHTML+=`<button class="secondary" onclick="contactAssignedStaff('${esc(orderId)}')">Assigned Staff se WhatsApp</button>`;
+}
+
+async function contactAssignedStaff(orderId){
+ const {data,error}=await db.rpc("customer_get_order_contact",{input_order_id:orderId});
+ if(error||!data||!data.length||!data[0].staff_phone){alert("Assigned staff ka WhatsApp number abhi available nahi hai. DocSetu Support open kiya ja raha hai.");openDocSetuWhatsApp();return;}
+ const staff=data[0],phone=String(staff.staff_phone).replace(/[^0-9]/g,"");
+ const message=`Namaste ${staff.staff_name||""}, main DocSetu customer hoon. Mere Order ID ${orderId} ke baare mein baat karni hai.`;
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+function repeatOrder(serviceName){
+ showCustomerSection("new");if(el("serviceSelect"))el("serviceSelect").value=serviceName;renderSmartChecklist(serviceName);
+}
+function downloadPaymentReceipt(paymentId){
+ const p=(customerPaymentRecords||[]).find(x=>x.id===paymentId);if(!p||p.status!=="Verified"){alert("Verified payment receipt available nahi hai.");return;}
+ const enq=(currentEnquiries||[]).find(x=>x.id===p.enquiry_id)||{};
+ const html=`<!doctype html><html><head><meta charset="utf-8"><title>DocSetu Payment Receipt</title><style>body{font-family:Arial;padding:28px;color:#17365D}.receipt{max-width:600px;margin:auto;border:1px solid #dce5ef;border-radius:14px;padding:24px}h1{color:#2861A8}p{padding:8px 0;border-bottom:1px solid #edf1f5}</style></head><body><div class="receipt"><h1>DocSetu</h1><b>Your Documents. Our Assistance.</b><h2>Payment Receipt</h2><p>Receipt / Payment ID: ${esc(p.id)}</p><p>Service: ${esc(enq.service_name||"Document Service")}</p><p>Amount Paid: ${money(p.amount)}</p><p>Payment Status: ${esc(p.status)}</p><p>Transaction Reference: ${esc(p.transaction_id||"—")}</p><p>Payment Date: ${p.verified_at?new Date(p.verified_at).toLocaleString("en-IN"):new Date(p.created_at).toLocaleString("en-IN")}</p><small>This is a system-generated payment confirmation for DocSetu service assistance.</small></div><script>window.onload=()=>window.print()<\/script></body></html>`;
+ const w=window.open("","_blank");if(!w){alert("Receipt popup block ho gaya. Browser popups allow karein.");return;}w.document.write(html);w.document.close();
+}
+
 async function boot(){
  if(!initClient())return;
 
@@ -2326,10 +2461,16 @@ async function addStaffFromAdmin(){
   const userId = el("addStaffUserSelect").value;
   const designation = el("addStaffDesignation").value;
   const phone = el("addStaffPhone").value.trim();
+  const phoneDigits = phone.replace(/[^0-9]/g, "");
   const commission = Number(el("addStaffCommission").value||0);
 
   if(!userId){
     msg("addStaffMessage","Pehle customer account select karein.",true);
+    return;
+  }
+
+  if(!/^(?:[6-9][0-9]{9}|91[6-9][0-9]{9})$/.test(phoneDigits)){
+    msg("addStaffMessage","Staff ka valid 10-digit Indian mobile number (ya 91 ke saath) zaroor bharein.",true);
     return;
   }
 
@@ -2338,7 +2479,7 @@ async function addStaffFromAdmin(){
     return;
   }
 
-  if(!confirm("Selected customer ko Staff banana hai?")){
+  if(!confirm("Selected customer ko Staff banana hai? Confirm karein ki staff ne customer contact ke liye WhatsApp number share karne ki permission di hai.")){
     return;
   }
 
