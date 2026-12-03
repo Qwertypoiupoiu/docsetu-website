@@ -1,13 +1,17 @@
 <!DOCTYPE html>
+
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102a56">
-<title>DocSetu - Your Documents. Our Assistance.</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#102a56" name="theme-color"/>
+<meta name="application-name" content="DocSetu 13.0"/>
+<meta name="color-scheme" content="light"/>
+<meta content="DocSetu — personal document assistance and business documentation support with clear charges and order tracking." name="description"/>
+<meta content="light" name="color-scheme"/>
+<title>DocSetu 13.0 — Your Documents. Our Assistance.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <style>
 :root{
  --navy:#102a56;--blue:#2861a8;--light:#f3f6fb;
@@ -58,7 +62,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
  .hero h1{font-size:25px}
  .card{padding:14px}
 }
- 
+
 /* ===== DocSetu Customer Experience v2 (customer-only; admin/staff/public styles untouched) ===== */
 .customer-home-panel{max-width:760px;margin:14px auto 26px;background:#fff;border:1px solid #e5edf7;border-radius:22px;overflow:visible;box-shadow:0 8px 28px #17365d0b;padding:0 16px 18px}
 .customer-topbar{height:68px;display:flex;align-items:center;justify-content:space-between;position:relative;border-bottom:1px solid #edf1f7}
@@ -78,2444 +82,260 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 .customer-order-detail{margin-top:9px;padding-top:9px;border-top:1px solid #edf1f6}.customer-timeline-row{display:flex;gap:8px;font-size:11px;color:#58677d;margin:8px 0}.customer-timeline-dot{width:8px;height:8px;background:#16834a;border-radius:50%;margin-top:3px;flex:none}.customer-order-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.customer-order-actions button{font-size:11px;padding:8px 10px}
 @media(max-width:480px){.customer-home-panel{margin:8px -5px 20px;border-radius:18px;padding:0 13px 14px}.customer-welcome{margin-left:-13px;margin-right:-13px;padding:20px 15px}.customer-category-grid{gap:7px}.customer-category-grid button{min-height:82px}.customer-welcome h1{font-size:24px}}
 
-</style>
-</head>
 
- <body>
-<header>
- <div>
-  <h2>DocSetu</h2>
-  <small>Your Documents. Our Assistance.</small>
- </div>
- <nav>
-  <button class="secondary" onclick="showHome()">Home</button>
-  <button class="secondary" onclick="showAuth()">Login</button>
-  <button class="secondary hidden" id="dashboardNav" onclick="openDashboard()">Dashboard</button>
-  <button class="danger hidden" id="logoutNav" onclick="logout()">Logout</button>
- </nav>
-</header>
-
-<div class="container">
-
-<section id="homeView">
- <div class="hero">
-  <h1>Documents ka kaam, ab aasaan.</h1>
-  <p>Forms, applications aur documents ke kaam mein sahi guidance aur assistance paaiye.</p>
-  <button onclick="showAuth()">Get Started</button>
- </div>
- <div class="card">
-  <h2>Hamari Services</h2>
-  <div id="homeServices" class="grid">Services load ho rahi hain...</div>
- </div>
- <div class="card">
-  <h2>DocSetu kyun?</h2>
-  <p>Document guidance, online form assistance aur application support ek hi jagah.</p>
- </div>
-</section>
-
-<section id="authView" class="hidden">
- <div class="card">
-  <h2 id="authHeading">Login</h2>
-  <div id="authMessage" class="message"></div>
-  <div id="loginBox">
-   <label>Email</label>
-   <input id="loginEmail" type="email" placeholder="Email address">
-   <label>Password</label>
-   <input id="loginPassword" type="password" placeholder="Password">
-   <button onclick="login()">Login</button>
-   <button class="secondary" onclick="forgotPassword()">Forgot Password?</button>
-   <p>Account nahi hai? <button class="secondary" onclick="toggleSignup(true)">Create Account</button></p>
-  </div>
-  <div id="signupBox" class="hidden">
-   <label>Full Name</label>
-   <input id="signupName" placeholder="Apna naam">
-   <label>Email</label>
-   <input id="signupEmail" type="email" placeholder="Email address">
-   <label>Password</label>
-   <input id="signupPassword" type="password" placeholder="Kam se kam 6 characters">
-   <button onclick="signupAccount()">Create Account</button>
-   <button class="secondary" onclick="toggleSignup(false)">Back to Login</button>
-  </div>
- </div>
-</section>
-
-<section id="customerView" class="hidden">
- <section id="customerHomePanel" class="customer-home-panel">
-  <div class="customer-topbar">
-   <div class="brand-lockup">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h17l10 10v27H11z" fill="#fff" stroke="#2861A8" stroke-width="2.5"/><path d="M28 5v11h10" fill="none" stroke="#E99455" stroke-width="2.5"/><path d="M17 24h15M17 30h15M17 36h10" stroke="#2861A8" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#E99455"/><path d="m32.5 36 2.3 2.3 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><strong>DocSetu</strong><small>Your Documents. Our Assistance.</small></div>
-   </div>
-   <button class="customer-menu-trigger" onclick="toggleCustomerMenu()" aria-label="Customer menu">⋮</button>
-   <div id="customerMenu" class="customer-menu hidden">
-    <button onclick="showCustomerSection('home')">⌂ Home</button>
-    <button onclick="showCustomerSection('new')">＋ New Enquiry</button>
-    <button onclick="showCustomerSection('mine')">My Enquiries</button>
-    <button onclick="showCustomerSection('payments')">My Payments</button>
-    <button onclick="showCustomerSection('orders')">My Orders</button>
-    <button onclick="showCustomerSection('locker')">Document Locker</button>
-    <button onclick="showCustomerSection('profile')">My Profile</button>
-    <button onclick="showCustomerSection('referrals')">My Referrals</button>
-    <button onclick="showCustomerSection('timeline')">Order Timeline</button>
-    <button onclick="showCustomerSection('updates')">Latest Updates</button>
-    <button onclick="openDocSetuWhatsApp()">WhatsApp Support</button>
-    <button onclick="logout()">Logout</button>
-   </div>
-  </div>
-  <div class="customer-welcome">
-   <p class="welcome-kicker">WELCOME TO DOCSETU</p>
-   <h1 id="customerGreeting">Namaste!</h1>
-   <p>Documents ka kaam, ab aasaan.</p>
-   <div class="customer-search-wrap"><span>⌕</span><input id="customerServiceSearch" type="search" placeholder="Kaunsi service chahiye? Search karein..." oninput="filterCustomerServices()"></div>
-   <button class="customer-primary-cta" onclick="showCustomerSection('new')">Mera Kaam Shuru Karein <span>→</span></button>
-  </div>
-  <div class="customer-section-heading"><div><small>QUICK ACCESS</small><h2>Popular Services</h2></div><span>Apni service chunein</span></div>
-  <div id="customerCategoryGrid" class="customer-category-grid">
-   <button onclick="chooseCustomerCategory('PAN')"><b>▤</b><span>PAN Card</span></button>
-   <button onclick="chooseCustomerCategory('Aadhaar')"><b>▣</b><span>Aadhaar</span></button>
-   <button onclick="chooseCustomerCategory('Family ID')"><b>⌂</b><span>Family ID / PPP</span></button>
-   <button onclick="chooseCustomerCategory('Certificate')"><b>▧</b><span>Certificates</span></button>
-   <button onclick="chooseCustomerCategory('Job')"><b>▤</b><span>Job Forms</span></button>
-   <button onclick="chooseCustomerCategory('Education')"><b>✎</b><span>Education</span></button>
-  </div>
-  <div class="customer-section-heading"><div><small>YOUR WORK</small><h2>Mere Chal Rahe Kaam</h2></div><button class="customer-text-button" onclick="showCustomerSection('orders')">Sabhi dekhein →</button></div>
-  <div id="customerHomeOrders" class="customer-home-orders"><p class="muted">Aapke orders load ho rahe hain...</p></div>
-  <div class="customer-updates-card" onclick="showCustomerSection('updates')">
-   <div class="updates-icon">✦</div><div><small>DOCSETU UPDATE CENTER</small><strong>Latest Government Updates</strong><p>Yojana, jobs, forms aur important last dates ek jagah.</p></div><span>→</span>
-  </div>
-  <button class="customer-support-strip" onclick="openDocSetuWhatsApp()"><span>◉</span><span><strong>Need help?</strong><small>DocSetu Support se WhatsApp par baat karein</small></span><b>Chat →</b></button>
- </section>
- <section id="customerUpdatesPanel" class="card hidden"><h2>Latest Government Updates</h2><p class="muted">Official sources se verify ki gayi schemes, jobs aur forms yahan publish honge. Abhi Updates Center ka database/admin publishing module connect karna baaki hai; isliye koi unverified update display nahi ki ja rahi.</p><button class="secondary" onclick="showCustomerSection('home')">← Home</button></section>
- <div class="card hidden">
-  <h2>Customer Dashboard</h2>
-  <p id="customerEmail" class="muted"></p>
-  <div class="tabs hidden">
-   <button onclick="customerTab('new')">New Enquiry</button>
-   <button class="secondary" onclick="customerTab('mine')">My Enquiries</button>
-   <button class="secondary" onclick="customerTab('payments')">My Payments</button>
-   <button class="secondary" onclick="customerTab('orders')">My Orders</button>
-   <button class="secondary" onclick="openCustomerProfile()">My Profile</button>
-   <button class="secondary" onclick="openReferralDashboard()">My Referrals</button>
-   <button class="secondary" onclick="openOrderTimeline()">Order Timeline</button>
-   <button class="success" onclick="openDocSetuWhatsApp()">WhatsApp Support</button>
-  </div>
- </div>
- <div id="customerLockerBox" class="card hidden">
-  <h3>My Document Locker</h3>
-  <div id="lockerMessage" class="message"></div>
-
-<div class="message" style="background:#fff8e7;padding:12px;border-radius:8px;margin:10px 0;">
- <strong>🔒 Privacy Notice</strong>
- <p>Aapke documents private aur secure storage mein rakhe jaate hain. DocSetu Admin aapki service/enquiry process karne ke liye documents dekh aur download kar sakta hai. Admin aapke documents delete nahi kar sakta. Apne sensitive documents sirf zaroorat ke hisaab se upload karein.</p>
-</div>
-   
-  <label>Document Name</label>
-<select id="lockerDocType">
- <option value="">Document Select Karein</option>
- <option value="Aadhaar Card">Aadhaar Card</option>
- <option value="PAN Card">PAN Card</option>
- <option value="Voter ID">Voter ID</option>
- <option value="Bank Passbook">Bank Passbook</option>
- <option value="Photo">Photo</option>
- <option value="Signature">Signature</option>
- <option value="Other Document">Other Document</option>
-</select>
- <input id="lockerOtherName" type="text"
-placeholder="Other document ka naam likhein"
-style="display:none;">
-
-<label>Files Select Karein</label>
-  <input id="lockerFile" type="file" multiple accept=".pdf,.jpg,.jpeg,.png">
-
-  <button onclick="uploadLockerDocument()">Upload Document</button>
-
-  <div id="lockerDocuments">Loading...</div>
-  </div>
- <div id="orderTimelineBox" style="display:none;">
-  <h3>My Order Timeline</h3>
-  <div id="orderTimelineContent">
-    Loading orders...
-  </div>
-</div>
- <div id="customerReferralBox" style="display:none;">
-  <h3>My Referrals</h3>
-
-  <p>Your Referral Code:</p>
-  <h2 id="myReferralCode">Loading...</h2>
-
-  <button onclick="copyMyReferralCode()">
-    Copy Referral Code
-  </button>
-
-  <p>Referral Link:</p>
-  <input id="myReferralLink" type="text" readonly>
-
-  <button onclick="copyMyReferralLink()">
-    Copy Referral Link
-  </button>
-
-  <hr>
-
-  <h3>Referral Summary</h3>
-  <p>Total Referrals: <strong id="totalReferrals">0</strong></p>
-
-  <div id="referralList">
-    Loading referrals...
-  </div>
- </div>
-
-<div id="customerProfileBox" style="display:none;">
-  <h3>My Profile</h3>
- 
-  <label>Full Name</label>
-  <input id="profileFullName" type="text" placeholder="Apna naam likhein">
-
-  <label>Mobile Number</label>
-  <input id="profilePhone" type="tel" placeholder="Mobile number">
-
-  <label>Email</label>
-  <input id="profileEmail" type="email" readonly>
-
-  <button class="success" onclick="saveCustomerProfile()">
-    Save Profile
-  </button>
-
-  <p id="profileMessage"></p>
- </div>
- 
- <div id="newEnquiryBox" class="card hidden">
-  <h3>New Enquiry</h3>
-  <div id="enquiryMessage" class="message"></div>
-  <label>Service</label>
-  <select id="serviceSelect"><option value="">Service select karein</option></select>
-  <label>Mobile Number</label>
-  <input id="customerPhone" type="tel" maxlength="10" placeholder="10 digit mobile number">
-  <label>Details</label>
-  <textarea id="enquiryDetails" placeholder="Apne kaam ki details likhein"></textarea>
-  <button onclick="submitEnquiry()">Submit Enquiry</button>
- </div>
-
- <div id="myEnquiriesBox" class="card hidden">
-  <h3>My Enquiries</h3>
-  <div id="myEnquiries">Loading...</div>
- </div>
-
- <div id="customerPaymentsBox" class="card hidden">
-  <h3>My Payments</h3>
-  <div id="customerPayments">Loading...</div>
- </div>
-
-<div id="customerOrdersBox" class="card hidden">
-  <h3>My Orders</h3>
-  <div id="customerOrders">Orders load ho rahe hain...</div>
-</div>
- 
- <div id="makePaymentBox" class="card hidden">
-  <h3>Make Payment</h3>
-  <div id="paymentMessage" class="message"></div>
-  <div id="paymentDetails"></div>
-  <div id="paymentQR" class="qrbox hidden"></div>
-  <p id="paymentInstructions" class="notice"></p>
-  <label>UPI Transaction ID / UTR Number</label>
-  <input id="transactionId" placeholder="Transaction ID enter karein">
-  <label>Payment Screenshot</label>
-  <input id="paymentFile" type="file" accept="image/*">
-  <button onclick="submitPayment()">Submit Payment Proof</button>
-  <button class="secondary" onclick="closePayment()">Cancel</button>
- </div>
-</section>
-
-<section id="staffView" class="hidden">
- <div class="card">
-  <h2>Staff Dashboard</h2>
-  <p id="staffWelcome" class="muted"></p>
-  <div class="grid" id="staffStats"></div>
-  <h3>My Assigned Work</h3>
-  <div id="staffTasksList">Loading...</div>
-  <hr>
-  <h3>My Earnings & Payments</h3>
-  <div id="staffFinanceSummary"></div>
-  <div id="staffEarningHistory"></div>
-  <div id="staffPayoutHistory"></div>
- </div>
-</section>
-
-<section id="adminView" class="hidden">
- <div class="card">
-  <h2>Admin Dashboard</h2>
-  <p id="adminEmail" class="muted"></p>
-  <div class="tabs">
-   <button onclick="adminTab('enquiries')">All Enquiries</button>
-   <button class="secondary" onclick="adminTab('services')">Manage Services</button>
-   <button class="secondary" onclick="adminTab('payments')">Payments</button>
-   <button class="secondary" onclick="adminTab('documents')">Customer Documents</button>
-   <button class="secondary" onclick="adminTab('settings')">Payment Settings</button>
-   <button class="secondary" onclick="adminTab('orders')">Orders</button>
-   <button class="secondary" onclick="adminTab('staff')">Staff Management</button>
-   <button class="secondary" onclick="adminTab('staffFinance')">Staff Payments & Reports</button>
-  </div>
- </div>
-
- <div id="adminEnquiriesBox" class="card">
-  <h3>All Enquiries</h3>
-  <input id="searchEnquiry" placeholder="Service, mobile ya details search karein" oninput="renderAdminEnquiries()">
-  <select id="statusFilter" onchange="renderAdminEnquiries()">
-   <option value="">All Status</option>
-   <option value="New">New</option>
-   <option value="In Progress">In Progress</option>
-   <option value="Completed">Completed</option>
-   <option value="Rejected">Rejected</option>
-  </select>
-  <div id="adminEnquiries" class="table-wrap">Loading...</div>
- </div>
-
- <div id="serviceManagerBox" class="card hidden">
-  <h3>Manage Services</h3>
-  <div id="serviceMessage" class="message"></div>
-  <label>Service Name</label>
-  <input id="newServiceName" placeholder="Service name">
-  <label>Description</label>
-  <textarea id="newServiceDescription" placeholder="Service details"></textarea>
-  <label>Price (₹)</label>
-  <input id="newServicePrice" type="number" min="0" placeholder="0">
-  <button onclick="addService()">Add Service</button>
-  <hr>
-  <div id="serviceManagerList">Loading...</div>
- </div>
-
- <div id="adminPaymentsBox" class="card hidden">
-  <h3>Payment Verification</h3>
-  <div id="adminPayments">Loading...</div>
- </div>
-
- <div id="paymentSettingsBox" class="card hidden">
-  <h3>Payment Settings</h3>
-  <div id="settingsMessage" class="message"></div>
-  <label>UPI ID</label>
-  <input id="settingUpi" placeholder="example@upi">
-  <label>Account Name</label>
-  <input id="settingName" placeholder="Account holder name">
-  <label>Optional QR Image URL</label>
-  <input id="settingQR" placeholder="https://... (optional)">
-  <label>Payment Instructions</label>
-  <textarea id="settingInstructions" placeholder="Customer ke liye instructions"></textarea>
-  <button onclick="savePaymentSettings()">Save Payment Settings</button>
-  <div class="notice">Dynamic QR UPI ID aur enquiry amount se generate hoga. Optional QR image URL sirf backup display ke liye hai.</div>
- </div>
- <div id="adminDocumentsBox" class="card hidden">
- <h3>Customer Documents</h3>
- <div id="adminDocumentsMessage" class="message"></div>
- <div id="adminCustomerDocuments">
-  Customer documents load karne ke liye tab open karein.
- </div>
- </div> 
- <div id="staffManagementBox" class="card hidden">
-  <h3>Staff Management</h3>
-  <div id="staffMessage" class="message"></div>
-  
-  <hr>
-  <h4>➕ Add New Staff Member</h4>
-  <div class="notice">
-    Pehle customer ko DocSetu par account register karna hoga.
-    Yahan uska account Staff mein convert kiya ja sakta hai.
-  </div>
-
-  <div id="addStaffMessage" class="message"></div>
-
-  <label>Registered Customer Account</label>
-  <select id="addStaffUserSelect">
-    <option value="">Customer select karein</option>
-  </select>
-
-  <label>Designation</label>
-  <select id="addStaffDesignation">
-    <option value="Staff">Staff</option>
-    <option value="Document Executive">Document Executive</option>
-    <option value="Operator">Operator</option>
-    <option value="Team Leader">Team Leader</option>
-    <option value="Manager">Manager</option>
-  </select>
-
-  <label>Staff Phone Number</label>
-  <input id="addStaffPhone" type="tel" maxlength="15" required
-         placeholder="10-digit mobile number">
-
-  <label>Commission Percentage (%)</label>
-  <input id="addStaffCommission" type="number"
-         min="0" max="100" step="0.01" value="0">
-
-  <button class="success" onclick="addStaffFromAdmin()">
-    Add as Staff
-  </button>
-  <button class="secondary" onclick="loadEligibleStaffProfiles()">
-    Refresh Customer List
-  </button>
-  <hr>
-
-  <h4>Staff Members</h4>
-  <div id="staffList">Loading...</div>
-
-  <hr>
-
-  <h4>Assign Order to Staff</h4>
-  <label>Order ID</label>
-  <input id="staffOrderId" placeholder="Order UUID">
-
-  <label>Staff Member</label>
-  <select id="staffSelect">
-    <option value="">Staff select karein</option>
-  </select>
-
-  <label>Task Notes</label>
-  <textarea id="staffTaskNotes" placeholder="Task details"></textarea>
-
-  <button onclick="assignStaffTask()">Assign Task</button>
-  <hr>
-  <h4>Bulk Work Distribution</h4>
-  <p class="muted">Pending orders select karke active staff mein equal ya manual distribution karein.</p>
-  <button class="secondary" onclick="loadBulkOrders()">Refresh Unassigned Orders</button>
-  <div id="bulkOrdersList">Orders load karne ke liye Refresh dabayein.</div>
-  <label>Distribution Method</label>
-  <select id="bulkDistribution" onchange="renderManualDistribution()">
-   <option value="equal">Equal Distribution</option>
-   <option value="manual">Manual Distribution</option>
-  </select>
-  <div id="manualDistributionBox"></div>
-  <label>Assignment Notes</label>
-  <input id="bulkAssignNotes" placeholder="Optional notes">
-  <button class="success" onclick="runBulkAssignment()">Assign Selected Orders</button>
-  <div id="bulkAssignMessage" class="message"></div>
-  <hr>
-  <h4>Staff Commission Percentage</h4>
-  <p class="muted">Har staff ka percentage set karein. Completed work ko verify karne par commission calculate hoga.</p>
-  <div id="staffCommissionSettings">Loading...</div>
- </div>
-
- <div id="staffFinanceBox" class="card hidden">
-  <h3>Staff Payments & Performance Reports</h3>
-  <div id="staffFinanceMessage" class="message"></div>
-  <h4>Staff-wise Summary</h4>
-  <div id="staffFinanceReport">Loading...</div>
-  <hr>
-  <h4>Verify Completed Work & Generate Commission</h4>
-  <div id="completedStaffWork">Loading...</div>
-  <hr>
-  <h4>Record Staff Payment</h4>
-  <label>Staff Member</label>
-  <select id="payoutStaffSelect"></select>
-  <label>Amount (₹)</label>
-  <input id="payoutAmount" type="number" min="0.01" step="0.01" placeholder="Payment amount">
-  <label>Payment Method</label>
-  <select id="payoutMethod"><option>Cash</option><option>UPI</option><option>Bank</option></select>
-  <label>Transaction Reference (optional)</label>
-  <input id="payoutReference" placeholder="UTR / reference">
-  <label>Remarks</label>
-  <input id="payoutRemarks" placeholder="Optional remarks">
-  <button class="success" onclick="recordStaffPayout()">Save Staff Payment</button>
-  <hr>
-  <h4>Manual Bonus / Deduction</h4>
-  <label>Staff Member</label>
-  <select id="adjustStaffSelect"></select>
-  <label>Amount (positive bonus, negative deduction)</label>
-  <input id="adjustAmount" type="number" step="0.01" placeholder="e.g. 500 or -100">
-  <label>Reason</label>
-  <input id="adjustNote" placeholder="Reason is required">
-  <button onclick="addStaffAdjustment()">Save Adjustment</button>
- </div>
- 
-<div id="ordersManagementBox" class="card hidden">
-  <h3>Orders Management</h3>
-  <div id="ordersMessage" class="message"></div>
-  <div id="adminOrdersList">Orders load ho rahe hain...</div>
-</div>
- 
-</section>
-
-<section id="resetView" class="hidden">
- <div class="card">
-  <h2>Password Reset</h2>
-  <p>Apna naya password enter karein.</p>
-  <input id="newPassword" type="password" placeholder="New password">
-  <button onclick="updatePassword()">Update Password</button>
-  <div id="resetMessage" class="message"></div>
- </div>
-</section>
-
-</div>
-<footer>© DocSetu - Your Documents. Our Assistance.</footer>
-
-<script>
-"use strict";
-
-const SUPABASE_URL="https://hqzxhbuhecaltjoxhffe.supabase.co";
-const SUPABASE_KEY="sb_publishable_S4kEbpGOZ46mH22P20SFgg_fQtxAmnu";
-const BUCKET="docsetu-payment-proofs";
-const LOCKER_BUCKET="docsetu-locker";
- 
-let db=null;
-let currentUser=null;
-let currentRole="customer";
-let allAdminEnquiries=[];
-let allAdminProfiles=[];
-let allServices=[];
-let currentEnquiries=[];
-let customerPaymentRecords=[];
-let paymentSettings=null;
-let selectedPaymentEnquiry=null;
-let currentStaffTasks=[];
-let bulkAvailableOrders=[];
-let adminStaffCache=[];
-
-function el(id){return document.getElementById(id)}
-function msg(id,text,isError=false){
- const box=el(id);if(!box)return;
- box.textContent=text;
- box.style.color=isError?"#c0392b":"#16834a";
-}
-function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- })[c]);
-}
-function money(value){return "₹"+Number(value||0).toFixed(2)}
-function initClient(){
- if(!window.supabase){alert("Supabase library load nahi hui.");return false}
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- return true;
-}
-function show(view){
- ["homeView","authView","customerView","adminView","staffView","resetView"].forEach(id=>el(id).classList.add("hidden"));
- el(view).classList.remove("hidden");
- window.scrollTo(0,0);
-}
-function showHome(){show("homeView")}
-function showAuth(){
- if(currentUser){openDashboard();return}
- show("authView");
-}
-function toggleSignup(value){
- el("loginBox").classList.toggle("hidden",value);
- el("signupBox").classList.toggle("hidden",!value);
- el("authHeading").textContent=value?"Create Account":"Login";
- msg("authMessage","");
-}
-function setLoggedInUI(value){
- el("dashboardNav").classList.toggle("hidden",!value);
- el("logoutNav").classList.toggle("hidden",!value);
-}
-
-async function login(){
- const email=el("loginEmail").value.trim();
- const password=el("loginPassword").value;
- if(!email||!password){msg("authMessage","Email aur password dono bharein.",true);return}
- msg("authMessage","Login ho raha hai...");
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg("authMessage",error.message,true);return}
- currentUser=data.user;
-await loadUserProfile();
-await processReferral();
-}
-
-async function signupAccount(){
- const name=el("signupName").value.trim();
- const email=el("signupEmail").value.trim();
- const password=el("signupPassword").value;
- if(!name||!email||!password){msg("authMessage","Saari details bharein.",true);return}
- if(password.length<6){msg("authMessage","Password kam se kam 6 characters ka hona chahiye.",true);return}
- msg("authMessage","Account ban raha hai...");
-const {data,error}=await db.auth.signUp({
-  email,
-  password,
-  options:{
-    data:{full_name:name},
-    emailRedirectTo: "https://qwertypoiupoiu.github.io/docsetu-website/"
-   }
-});
- if(error){msg("authMessage",error.message,true);return}
- if(data.session){
-  currentUser=data.user;
-  await loadUserProfile();
-  await processReferral();
- }else{
-  msg("authMessage","Account ban gaya. Email confirmation ke baad login karein.");
-  toggleSignup(false);
- }
-}
+/* ===== DocSetu public homepage refresh ===== */
+.public-home{--ph-navy:#102a56;--ph-blue:#2861a8;--ph-ink:#1e2e45;--ph-muted:#68788e;--ph-border:#e2e9f2}
+.public-hero{position:relative;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:22px;overflow:hidden;min-height:410px;padding:52px clamp(22px,5vw,64px);border-radius:18px;background:linear-gradient(120deg,#102a56 0%,#173e78 58%,#2861a8 100%);color:#fff}
+.public-hero-copy{position:relative;z-index:2;max-width:650px}.public-eyebrow{display:block;font-size:10px;font-weight:800;letter-spacing:1.7px;color:#d89a68;margin-bottom:11px}.public-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-1.4px;color:#fff;margin:0 0 16px}.public-hero h1 em{font-style:normal;color:#f2bd91}.public-hero-copy>p{max-width:560px;color:#e0e9f6;font-size:15px;line-height:1.75;margin:0 0 22px}.public-hero-actions{display:flex;gap:10px;flex-wrap:wrap}.public-hero-actions button{padding:13px 18px;font-weight:700;background:#e99b65;color:#102a56}.public-hero-actions button span{margin-left:14px}.public-hero-actions .public-outline-btn{background:transparent;color:#fff;border:1px solid #ffffff75}.public-trust-line{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px;color:#d9e5f4;font-size:11px}.public-trust-line span:before{content:'✓';color:#f2bd91;margin-right:6px}.public-hero-art{position:relative;min-height:290px;display:grid;place-items:center}.hero-orbit{position:absolute;border:1px solid #ffffff25;border-radius:50%;width:270px;height:270px}.orbit-two{width:340px;height:340px;border-style:dashed}.hero-doc-card{position:relative;width:180px;height:225px;background:#fff;border-radius:15px;padding:23px;color:#17365d;box-shadow:0 24px 65px #061a3a65;transform:rotate(5deg)}.hero-doc-mark{width:40px;height:40px;display:grid;place-items:center;background:#eaf1fa;border-radius:11px;color:#2861a8;font-weight:900;font-size:22px;margin-bottom:15px}.hero-doc-card>b{display:block;font-size:20px}.hero-doc-card>small{display:block;color:#718198;font-size:10px;line-height:1.5;margin-top:5px}.hero-doc-lines{display:grid;gap:7px;margin-top:19px}.hero-doc-lines i{height:5px;border-radius:5px;background:#e8edf4}.hero-doc-lines i:nth-child(2){width:80%}.hero-doc-lines i:nth-child(3){width:55%}.hero-check{position:absolute;right:-16px;bottom:22px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e99b65;color:#fff;font-size:24px;border:4px solid #fff}.hero-float{position:absolute;background:#fff;color:#17365d;padding:10px 13px;border-radius:10px;font-size:11px;font-weight:800;box-shadow:0 10px 30px #061a3a35}.hero-float-one{top:30px;left:2%}.hero-float-two{right:0;bottom:35px}.public-search-card{position:relative;z-index:3;margin:-24px auto 0;width:min(92%,900px);display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:20px;padding:19px 22px;background:#fff;border:1px solid var(--ph-border);border-radius:14px;box-shadow:0 12px 35px #102a5614}.public-search-card small{font-size:9px;letter-spacing:1.3px;color:#d28b58;font-weight:800}.public-search-card h2{font-size:18px;margin:5px 0 0}.public-search-control{display:flex;align-items:center;border:1px solid #dce5ef;border-radius:10px;padding:0 6px 0 12px;gap:8px}.public-search-control>span{font-size:22px;color:#2861a8}.public-search-control input{border:0;margin:0;padding:13px 4px;min-width:0;outline:0}.public-search-control button{white-space:nowrap;padding:10px 14px}.public-section{padding:50px 2px 20px}.public-section-heading{display:flex;align-items:end;justify-content:space-between;gap:14px}.public-section-heading h2,.public-why-section h2{font-size:clamp(23px,3vw,30px);margin:0 0 7px}.public-section-heading p,.public-why-section>div:first-child>p{color:var(--ph-muted);font-size:13px;margin:0}.public-department-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.public-department{padding:22px;border:1px solid var(--ph-border);border-radius:15px;background:#fff;display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-content:start}.personal-department{background:linear-gradient(145deg,#fff,#f3f7fc)}.business-department{background:linear-gradient(145deg,#fff,#f4f7fa)}.department-icon{width:48px;height:48px;border-radius:13px;background:#e7effa;color:#2861a8;display:grid;place-items:center;font-size:24px;grid-row:span 2}.public-department>div:nth-child(2)>span{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#d28b58}.public-department h3{font-size:21px;margin:5px 0}.public-department p{font-size:12px;line-height:1.6;color:var(--ph-muted);margin:0}.public-department ul{grid-column:2;margin:15px 0 18px;padding-left:17px;color:#41536b;font-size:12px;line-height:1.9}.public-department>button{grid-column:2;justify-self:start;background:#102a56;color:#fff;padding:10px 13px;font-size:11px}.public-department>button b{margin-left:10px}.public-service-results-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 12px}.public-service-results-head h3{font-size:18px;margin:0 0 4px}.public-service-results-head p{font-size:11px;color:var(--ph-muted);margin:0}.public-service-results-head>span{font-size:11px;color:#718096}.public-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.public-service-card{background:#fff;border:1px solid var(--ph-border);border-radius:12px;padding:15px;display:flex;flex-direction:column;min-height:170px}.public-service-card .service-type{font-size:9px;font-weight:800;letter-spacing:1px;color:#d28b58}.public-service-card h4{font-size:15px;color:#17365d;margin:7px 0}.public-service-card p{font-size:11px;line-height:1.5;color:var(--ph-muted);margin:0 0 12px;flex:1}.public-service-card .service-price{font-size:14px;font-weight:800;color:#17365d}.public-service-card button{margin-top:11px;width:100%;font-size:11px;padding:9px}.public-empty-state{grid-column:1/-1;padding:22px;text-align:center;background:#fff;border:1px dashed #d5deea;border-radius:12px;color:#718096;font-size:12px}.public-fee-note{font-size:10px;line-height:1.6;color:#78879a;margin:12px 0 0}.public-info-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin:28px 0}.public-updates-panel,.public-track-panel{background:#fff;border:1px solid var(--ph-border);border-radius:15px;padding:22px}.updates-live-label{font-size:9px;color:#1c7548;background:#eaf7ef;border-radius:20px;padding:6px 9px;font-weight:800;white-space:nowrap}.updates-placeholder{display:flex;gap:13px;align-items:flex-start;padding:17px 0}.updates-placeholder-icon{width:38px;height:38px;display:grid;place-items:center;background:#f2f5fa;color:#2861a8;border-radius:11px;font-size:20px;flex:none}.updates-placeholder b{font-size:13px;color:#17365d}.updates-placeholder p{font-size:11px;line-height:1.6;color:var(--ph-muted);margin:5px 0 0}.official-links{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #edf1f6;padding-top:13px}.official-links a{font-size:10px;text-decoration:none;color:#2861a8;background:#f2f6fb;border-radius:8px;padding:8px 10px}.official-links a span{margin-left:4px}.public-track-panel{background:#102a56;color:#fff}.public-track-panel h2{font-size:23px;color:#fff;margin:0 0 8px}.public-track-panel>p{font-size:12px;line-height:1.6;color:#d8e4f4}.public-track-panel .public-eyebrow{color:#efb88f}.track-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0}.track-steps span{padding:10px;border:1px solid #ffffff2b;border-radius:9px;color:#eab18a;font-size:10px}.track-steps b{display:block;color:#fff;margin-top:4px;font-size:11px}.public-track-panel>button{background:#e99b65;color:#102a56;font-weight:800;font-size:11px}.track-help{font-size:10px;color:#d8e4f4;margin-top:13px}.track-help a{color:#f3bd93}.public-why-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;padding:34px 4px}.public-why-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.public-why-grid>div{background:#fff;border:1px solid var(--ph-border);border-radius:11px;padding:14px}.public-why-grid b{font-size:10px;color:#d28b58}.public-why-grid h3{font-size:13px;margin:6px 0}.public-why-grid p{font-size:10px;line-height:1.5;color:var(--ph-muted);margin:0}.public-bottom-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px;border-radius:15px;background:#eaf0f8;margin:20px 0 12px}.public-bottom-cta h2{font-size:21px;margin:0 0 6px}.public-bottom-cta p{font-size:11px;color:var(--ph-muted);margin:0}.public-bottom-cta button{white-space:nowrap;padding:13px 16px}.public-bottom-cta button b{margin-left:12px}
+@media(max-width:760px){.public-hero{grid-template-columns:1fr;padding:36px 22px 20px;min-height:unset}.public-hero-art{min-height:220px}.hero-doc-card{transform:scale(.85) rotate(5deg)}.orbit-one{width:210px;height:210px}.orbit-two{width:270px;height:270px}.hero-float-one{left:8%;top:12px}.hero-float-two{right:5%;bottom:12px}.public-search-card{grid-template-columns:1fr;width:94%;margin-top:-12px;gap:12px}.public-department-grid,.public-info-grid,.public-why-section{grid-template-columns:1fr}.public-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-why-section{gap:17px}.public-bottom-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.public-hero h1{font-size:34px}.public-trust-line{gap:8px 13px}.public-department{padding:16px;grid-template-columns:42px 1fr;column-gap:10px}.department-icon{width:40px;height:40px}.public-department h3{font-size:18px}.public-service-grid{grid-template-columns:1fr 1fr;gap:8px}.public-service-card{padding:11px;min-height:175px}.public-service-card h4{font-size:13px}.public-service-card p{font-size:10px}.public-service-card button{padding:8px 6px;font-size:10px}.public-section{padding-top:35px}.public-section-heading h2{font-size:22px}.public-updates-panel,.public-track-panel{padding:16px}.public-bottom-cta{padding:19px}}
  
 
-async function processReferral(){
-  const urlCode = new URLSearchParams(window.location.search).get("ref");
 
-  if(urlCode && !localStorage.getItem("docsetu_referral_code")){
-    localStorage.setItem("docsetu_referral_code",urlCode.trim().toUpperCase());
-  }
-
-  const code = localStorage.getItem("docsetu_referral_code");
-
-  if(!code || !currentUser || currentRole !== "customer") return;
-
-  // Pehle customer-to-customer referral check
-  const {data:customerResult,error:customerError}=await db.rpc(
-    "save_customer_to_customer_referral",
-    {input_code:code}
-  );
-
-  if(!customerError &&
-    ["saved","already_referred"].includes(customerResult)){
-    localStorage.removeItem("docsetu_referral_code");
-    if(urlCode) history.replaceState(null,"",window.location.pathname+window.location.hash);
-    return;
-  }
-
-  // Agar customer code nahi hai, purana shop referral check
-  const {data:shopResult,error:shopError}=await db.rpc(
-    "save_customer_referral",
-    {input_code:code}
-  );
-
-  if(shopError){
-    console.error("Referral error:",customerError?.message,shopError.message);
-    return;
-  }
-
-  localStorage.removeItem("docsetu_referral_code");
-
-  if(urlCode){
-    history.replaceState(null,"",window.location.pathname+window.location.hash);
-  }
+/* ===== DOCSETU 2.0 SIGNATURE VISUAL SYSTEM ===== */
+:root{--navy:#0b1f42;--blue:#245db2;--light:#f4f7fc;--text:#17263d;--muted:#66758b;--border:#e3eaf4;--accent:#e8a16f;--green:#16834a}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,#e7effb 0,transparent 34%),linear-gradient(180deg,#f7f9fd 0%,#f2f5fa 100%);color:var(--text);letter-spacing:-.01em}
+header{position:sticky;top:0;z-index:100;padding:13px clamp(16px,4vw,54px);background:rgba(9,29,63,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18;box-shadow:0 8px 28px #091d3f20}
+header>div:first-child{display:flex;align-items:center;gap:12px}
+header>div:first-child:before{content:"D";display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#fff,#dce8f8);color:#173d76;font-weight:950;font-size:23px;box-shadow:inset 0 0 0 1px #ffffffa8}
+header h2{font-size:23px;letter-spacing:-.8px;color:#fff;font-weight:850}
+header small{font-size:10px;letter-spacing:.35px;color:#c9d8ed}
+header nav{align-items:center;gap:9px}
+header nav button{border-radius:11px;padding:10px 16px;font-weight:750;font-size:12px;transition:transform .2s,background .2s,box-shadow .2s}
+header nav button:hover{transform:translateY(-1px)}
+header nav .secondary{background:#ffffff12;color:#f6f9ff;border:1px solid #ffffff28}
+header nav .danger{background:#b83d48;color:#fff}
+.container{width:min(1240px,calc(100% - 36px));max-width:1240px;margin:28px auto 48px;padding:0}
+.public-home{--ph-navy:#0b1f42;--ph-blue:#245db2;--ph-ink:#17263d;--ph-muted:#66758b;--ph-border:#e2e9f3}
+.public-hero{min-height:480px;grid-template-columns:1.08fr .92fr;gap:10px;padding:clamp(34px,5vw,70px);border-radius:26px;background:radial-gradient(circle at 82% 18%,#4778bd70 0,transparent 30%),radial-gradient(circle at 12% 100%,#244e89 0,transparent 35%),linear-gradient(122deg,#081a39 0%,#102e5c 55%,#1d4e91 100%);box-shadow:0 28px 70px #0b28521f;isolation:isolate}
+.public-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(#ffffff18 1px,transparent 1px),linear-gradient(90deg,#ffffff18 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 55%,#000)}
+.public-hero:after{content:"";position:absolute;width:440px;height:440px;border-radius:50%;border:1px solid #ffffff18;right:5%;top:-42%;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff05;z-index:-1}
+.public-eyebrow{font-size:10px;letter-spacing:2px;color:#f0b88f}
+.public-hero h1{font-size:clamp(42px,5.4vw,68px);letter-spacing:-2.8px;line-height:.99;margin:0 0 20px;font-weight:850}
+.public-hero h1 em{color:#ffc18e;text-shadow:0 5px 30px #f3a36b35}
+.public-hero-copy>p{font-size:15px;max-width:520px;color:#d7e3f3;line-height:1.85}
+.public-hero-actions{gap:12px}
+.public-hero-actions button{border-radius:12px;padding:14px 19px;background:linear-gradient(135deg,#ffd0a6,#e99c68);box-shadow:0 10px 25px #e99c6830;font-size:13px;transition:transform .2s,box-shadow .2s}
+.public-hero-actions button:hover{transform:translateY(-3px);box-shadow:0 15px 32px #e99c6845}
+.public-hero-actions .public-outline-btn{background:#ffffff0d;border:1px solid #ffffff55;color:#fff;box-shadow:none}
+.public-trust-line{gap:12px 20px;font-size:11px;color:#e3ebf7}
+.public-hero-art{min-height:330px}
+.hero-orbit{width:300px;height:300px;border-color:#ffffff30;box-shadow:0 0 60px #7fa9e21c}
+.orbit-two{width:390px;height:390px;border-color:#ffffff1c}
+.hero-doc-card{width:205px;height:255px;border-radius:20px;padding:25px;background:linear-gradient(150deg,#fff,#eef4fc);box-shadow:0 32px 85px #020d22a8;transform:rotate(4deg);animation:docFloat 6s ease-in-out infinite}
+.hero-doc-mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#e6effb,#d6e4f7);font-size:25px}
+.hero-doc-card>b{font-size:23px;letter-spacing:-.8px}.hero-doc-card>small{font-size:11px}
+.hero-check{width:46px;height:46px;background:linear-gradient(145deg,#f2b17f,#d9844d);box-shadow:0 8px 24px #d9844d55}
+.hero-float{border:1px solid #ffffffb8;border-radius:12px;padding:12px 15px;box-shadow:0 15px 38px #020d2245;font-size:11px;letter-spacing:.1px}
+.hero-float-one{top:34px;left:-1%;animation:floatBadge 5s ease-in-out infinite}.hero-float-two{right:-1%;bottom:34px;animation:floatBadge 5s ease-in-out 1s infinite}
+.public-search-card{width:min(92%,960px);margin:-27px auto 0;padding:20px 24px;border-radius:18px;box-shadow:0 18px 50px #122f571b;border:1px solid #e6edf6}
+.public-search-card small{letter-spacing:1.7px}.public-search-card h2{font-size:20px;letter-spacing:-.5px;color:#142b4d}
+.public-search-control{border-radius:12px;padding-left:14px}.public-search-control input{font:inherit;font-size:13px}.public-search-control button{border-radius:9px;padding:11px 17px;font-weight:750}
+.public-section{padding:62px 2px 18px}
+.public-section-heading h2,.public-why-section h2{letter-spacing:-1px;font-weight:820;color:#102a50}
+.public-section-heading p,.public-why-section>div:first-child>p{font-size:13px;line-height:1.7}
+.public-department-grid{gap:18px;margin-top:25px}
+.public-department{position:relative;overflow:hidden;min-height:250px;padding:25px;border-radius:19px;grid-template-columns:58px 1fr;column-gap:16px;box-shadow:0 8px 24px #17365d08;transition:transform .22s,box-shadow .22s,border-color .22s}
+.public-department:hover{transform:translateY(-4px);box-shadow:0 18px 38px #17365d12;border-color:#c8d7eb}
+.public-department:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-85px;top:-90px;background:#d9e7f7;opacity:.32}
+.business-department:after{background:#d9e9e6}
+.department-icon{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#e8f0fb,#dce8f8);font-size:26px;box-shadow:inset 0 0 0 1px #d4e2f4}
+.business-department .department-icon{background:linear-gradient(145deg,#e9f3f0,#dcece5);color:#28735a}
+.public-department h3{font-size:23px;letter-spacing:-.6px;font-weight:820}.public-department p{font-size:12px;line-height:1.75}
+.public-department ul{font-size:12px;line-height:2.05;color:#40536c}
+.public-department>button{border-radius:10px;padding:11px 15px;font-weight:750;z-index:1}
+.business-department>button{background:#173f56}
+.public-service-results-head{margin:36px 0 14px}.public-service-results-head h3{font-size:20px;letter-spacing:-.5px}.public-service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.public-service-card{position:relative;border-radius:16px;padding:18px;min-height:190px;box-shadow:0 6px 20px #17365d07;transition:transform .2s,box-shadow .2s,border-color .2s}
+.public-service-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #17365d13;border-color:#c7d7eb}
+.public-service-card:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 4px 4px 0;background:linear-gradient(#e9a16f,#2861a8);opacity:.8}
+.public-service-card .service-type{letter-spacing:1.3px}.public-service-card h4{font-size:15px;letter-spacing:-.25px}.public-service-card p{font-size:11px;line-height:1.7}.public-service-card .service-price{font-size:16px;letter-spacing:-.3px}.public-service-card button{border-radius:9px;font-weight:750;padding:10px}
+.public-empty-state{border-radius:14px;background:#fff;box-shadow:0 5px 20px #17365d07}
+.public-fee-note{max-width:900px}
+.public-info-grid{gap:18px;margin:36px 0}
+.public-updates-panel,.public-track-panel{border-radius:19px;padding:25px;box-shadow:0 8px 25px #17365d08}
+.public-updates-panel{background:linear-gradient(145deg,#fff,#f9fbfe)}
+.updates-live-label{letter-spacing:.4px}
+.updates-placeholder{padding:22px 0}.updates-placeholder-icon{width:44px;height:44px;border-radius:14px}
+.official-links a{border:1px solid #e4ebf4;transition:background .2s,transform .2s}.official-links a:hover{background:#e6effb;transform:translateY(-2px)}
+.public-track-panel{background:radial-gradient(circle at 100% 0,#24558f 0,transparent 42%),linear-gradient(145deg,#0b1f42,#143969);box-shadow:0 18px 38px #102a5624}
+.public-track-panel h2{font-size:25px;letter-spacing:-.8px}.track-steps span{border-radius:11px;background:#ffffff08}.public-track-panel>button{border-radius:10px;padding:12px 15px}
+.public-why-section{padding:46px 4px;gap:38px;align-items:center}
+.public-why-grid{gap:12px}.public-why-grid>div{border-radius:14px;padding:17px;box-shadow:0 6px 20px #17365d06;transition:transform .2s}.public-why-grid>div:hover{transform:translateY(-3px)}
+.public-why-grid b{font-size:11px;letter-spacing:1px}.public-why-grid h3{font-size:14px}.public-why-grid p{font-size:11px;line-height:1.7}
+.public-bottom-cta{position:relative;overflow:hidden;padding:30px;border:1px solid #dce6f2;border-radius:19px;background:radial-gradient(circle at 100% 0,#d7e6f8 0,transparent 42%),linear-gradient(120deg,#edf3fb,#e5edf8);box-shadow:0 10px 28px #17365d0b}
+.public-bottom-cta h2{font-size:25px;letter-spacing:-.8px;color:#102a50}.public-bottom-cta button{border-radius:11px;font-weight:800;box-shadow:0 8px 20px #102a5620}
+footer{font-size:11px;color:#7d8ba0;padding:28px 12px}
+.card{border-radius:17px;box-shadow:0 8px 26px #102a560b;border-color:#e4eaf3}
+button{font-family:inherit;font-weight:650;transition:filter .18s,transform .18s,box-shadow .18s}
+button:hover{filter:brightness(1.035)}
+input,select,textarea{font-family:inherit;border-radius:10px;border-color:#d5dfeb}
+:focus-visible{outline:3px solid #6ea1e6!important;outline-offset:2px}
+@keyframes docFloat{0%,100%{transform:translateY(0) rotate(4deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:760px){
+ .container{width:calc(100% - 24px);margin:16px auto 35px}
+ header{padding:11px 14px}header>div:first-child:before{width:37px;height:37px}header h2{font-size:20px}header nav{gap:6px}header nav button{padding:9px 11px;font-size:11px}
+ .public-hero{padding:34px 22px 18px;border-radius:21px;gap:0}.public-hero h1{font-size:clamp(39px,9vw,54px);letter-spacing:-1.8px}.public-hero-art{min-height:250px}.hero-doc-card{transform:scale(.88) rotate(4deg)}.hero-orbit{width:235px;height:235px}.orbit-two{width:300px;height:300px}.hero-float-one{left:3%;top:15px}.hero-float-two{right:2%;bottom:12px}
+ .public-search-card{width:94%;padding:16px;border-radius:15px}.public-section{padding-top:44px}.public-department-grid,.public-info-grid,.public-why-section{grid-template-columns:1fr}.public-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-department{min-height:unset}.public-why-section{gap:20px}.public-bottom-cta{align-items:flex-start;flex-direction:column}
 }
- 
-
-async function forgotPassword(){
- const email=el("loginEmail").value.trim();
- if(!email){msg("authMessage","Pehle email enter karein.",true);return}
- const {error}=await db.auth.resetPasswordForEmail(email,{
-  redirectTo:window.location.origin+window.location.pathname
- });
- if(error)msg("authMessage",error.message,true);
- else msg("authMessage","Password reset link email par bhej diya gaya hai.");
+@media(max-width:460px){
+ .container{width:calc(100% - 18px)}header small{font-size:9px}header nav button{padding:8px 9px;font-size:10px}
+ .public-hero{padding:29px 17px 14px}.public-hero h1{font-size:38px}.public-hero-copy>p{font-size:13px}.public-trust-line{font-size:10px}.public-hero-art{min-height:220px}.hero-float{font-size:9px;padding:9px 10px}
+ .public-search-card{margin-top:-9px}.public-search-card h2{font-size:17px}.public-search-control button{padding:10px 11px;font-size:11px}
+ .public-department{padding:16px;grid-template-columns:42px 1fr;column-gap:10px}.department-icon{width:40px;height:40px}.public-department h3{font-size:18px}.public-department ul{font-size:11px}
+ .public-service-grid{grid-template-columns:1fr 1fr;gap:8px}.public-service-card{padding:13px 11px;min-height:180px}.public-service-card h4{font-size:13px}.public-service-card p{font-size:10px}.public-service-card .service-price{font-size:14px}.public-service-card button{font-size:10px}
+ .public-updates-panel,.public-track-panel{padding:17px}.public-why-grid{gap:8px}.public-why-grid>div{padding:13px}.public-bottom-cta{padding:20px}.public-bottom-cta h2{font-size:21px}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-async function updatePassword(){
- const password=el("newPassword").value;
- if(password.length<6){msg("resetMessage","Password kam se kam 6 characters ka hona chahiye.",true);return}
- const {error}=await db.auth.updateUser({password});
- if(error)msg("resetMessage",error.message,true);
- else msg("resetMessage","Password successfully update ho gaya.");
+
+/* ===== DOCSETU 3.0 | refined product design layer ===== */
+:root{
+ --navy:#102a56;--blue:#2861a8;--ink:#17263d;--muted:#65758b;
+ --light:#f5f7fb;--white:#fff;--border:#e4eaf2;--accent:#e8a16e;
+ --shadow-soft:0 12px 34px rgba(16,42,86,.07);
+ --shadow-card:0 18px 46px rgba(16,42,86,.10);
 }
- async function logout(){
- const {error}=await db.auth.signOut();
- if(error){alert(error.message);return}
- currentUser=null;currentRole="customer";
- setLoggedInUI(false);showHome();
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(40,97,168,.055),transparent 32rem),
+  #f6f8fc;
+ color:var(--ink);
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ -webkit-font-smoothing:antialiased;
 }
-
-async function loadUserProfile(){
- if(!currentUser)return;
- const {data,error}=await db.from("profiles")
-  .select("full_name,role").eq("id",currentUser.id).maybeSingle();
- if(error){alert("Profile load nahi hui: "+error.message);return}
- currentRole=data?.role||"customer";
- await processReferral();
- setLoggedInUI(true);
- if(currentRole==="admin"){
-  el("adminEmail").textContent=currentUser.email;
-  show("adminView");
-  await loadAllEnquiries();
-  await loadServiceManager();
-  await loadPaymentSettings();
- }else{
-  // Staff account is linked by staff_members.id = auth user id.
-  const {data:staffAccount}=await db.from("staff_members")
-   .select("id,full_name,is_active").eq("id",currentUser.id).maybeSingle();
-  if(staffAccount?.is_active){
-   currentRole="staff";
-   el("staffWelcome").textContent="Namaste, "+(staffAccount.full_name||currentUser.email);
-   show("staffView");
-   await loadStaffDashboard();
-   return;
-  }
-  el("customerEmail").textContent=currentUser.email;
-  el("customerGreeting").textContent="Namaste, "+(data?.full_name||currentUser.user_metadata?.full_name||"Customer")+"!";
-  show("customerView");
-  hideCustomerPanels();
-  el("customerHomePanel").classList.remove("hidden");
-  await loadServices();
-  await loadLockerDocuments();
-  await loadCustomerHomeOrders();
- }
+header{
+ position:sticky;top:0;z-index:100;
+ min-height:76px;padding:12px max(20px,calc((100vw - 1240px)/2));
+ background:rgba(16,42,86,.96);
+ border-bottom:1px solid rgba(255,255,255,.10);
+ box-shadow:0 8px 28px rgba(9,28,59,.14);
+ backdrop-filter:blur(16px);
 }
-
-function openDashboard(){
- if(!currentUser){showAuth();return}
- if(currentRole==="admin"){
-  show("adminView");loadAllEnquiries();
- }else if(currentRole==="staff"){
-  show("staffView");loadStaffDashboard();
- }else{
-  show("customerView");hideCustomerPanels();el("customerHomePanel").classList.remove("hidden");loadServices();loadCustomerHomeOrders();
- }
+header h2{font-size:24px;letter-spacing:-.8px}
+header small{font-size:11px;letter-spacing:.2px;color:#d8e4f4}
+nav{align-items:center}
+nav button{border-radius:11px;font-weight:700;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+nav button:hover,button:hover{transform:translateY(-1px)}
+.container{max-width:1240px;margin:28px auto;padding:0 22px}
+button,input,select,textarea{font:inherit}
+button{border-radius:11px;font-weight:650;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid rgba(232,161,110,.72);outline-offset:3px
 }
-
-async function loadServices(){
- const {data,error}=await db.from("services")
-  .select("*").eq("active",true).order("name");
- if(error){console.error(error);return}
- allServices=data||[];
- el("homeServices").innerHTML=allServices.length?
-  allServices.map(s=>`<div class="service"><h3>${esc(s.name)}</h3><p>${esc(s.description||"Document assistance")}</p><strong>${money(s.price)}</strong></div>`).join("")
-  :"<p>Abhi services available nahi hain.</p>";
- el("serviceSelect").innerHTML='<option value="">Service select karein</option>'+
-  allServices.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} - ${money(s.price)}</option>`).join("");
+.card{border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-soft);padding:22px}
+input,select,textarea{border-radius:11px;border-color:#d8e1ed}
+input:focus,select:focus,textarea:focus{border-color:#7ca3d3;box-shadow:0 0 0 4px rgba(40,97,168,.09)}
+.public-home{max-width:1240px;margin:0 auto}
+.public-hero{
+ min-height:450px;border-radius:24px;padding:clamp(30px,5vw,68px);
+ background:
+  radial-gradient(circle at 78% 24%,rgba(255,255,255,.12),transparent 17rem),
+  radial-gradient(circle at 4% 100%,rgba(232,161,110,.14),transparent 24rem),
+  linear-gradient(118deg,#0c2146 0%,#153b70 54%,#2861a8 100%);
+ box-shadow:0 26px 70px rgba(16,42,86,.18);
 }
-
-el("serviceSelect")?.addEventListener("change",()=>renderSmartChecklist(el("serviceSelect").value));
-async function submitEnquiry(){
- if(!currentUser){showAuth();return}
- const service=el("serviceSelect").value;
- const phone=el("customerPhone").value.trim();
- let description=el("enquiryDetails").value.trim();
- const checkedDocs=[...document.querySelectorAll(".smart-doc-check:checked")].map(x=>x.value);
- if(checkedDocs.length)description+=(description?"\n\n":"")+"Customer-confirmed documents: "+checkedDocs.join(", ");
- if(!service||!phone||!description){msg("enquiryMessage","Service, mobile aur details bharein.",true);return}
- if(!/^[0-9]{10}$/.test(phone)){msg("enquiryMessage","Sahi 10 digit mobile number enter karein.",true);return}
- msg("enquiryMessage","Enquiry submit ho rahi hai...");
- const {error}=await db.from("enquiries").insert({
-  user_id:currentUser.id,service_name:service,
-  description,phone,status:"New"
- });
- if(error){msg("enquiryMessage",error.message,true);return}
- el("customerPhone").value="";
- el("enquiryDetails").value="";
- msg("enquiryMessage","Aapki enquiry successfully submit ho gayi.");
- }
- async function loadCustomerOrders(){
- const box=el("customerOrders");box.textContent="Orders load ho rahe hain...";
- const {data,error}=await db.from("orders").select("id,service_name,amount,payment_status,work_status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
- if(error){box.textContent="Error: "+error.message;return;}
- const orders=data||[];if(!orders.length){box.innerHTML="<p>Abhi koi order nahi hai.</p>";return;}
- box.innerHTML=orders.map(o=>{const st=(o.work_status||"pending").toLowerCase();const pct=st.includes("completed")?100:st.includes("progress")?65:st.includes("assigned")?40:st.includes("waiting")?55:15;return `<div class="customer-mini-order" data-order-id="${esc(o.id)}"><div class="customer-mini-order-top"><strong>${esc(o.service_name||"Service")}</strong><span class="status">${esc((o.work_status||"Pending").replaceAll("_"," "))}</span></div><p>Order ID: ${esc(o.id)}</p><p>${money(o.amount)} · Payment: ${esc(o.payment_status||"unpaid")}</p><div class="customer-progress"><span style="width:${pct}%"></span></div><p>${o.created_at?new Date(o.created_at).toLocaleString("en-IN"):""}</p><div class="customer-order-actions"><button onclick="showOrderDetails('${esc(o.id)}')">Track Details</button><button class="secondary" onclick="repeatOrder('${esc(o.service_name)}')">Repeat Service</button></div></div>`}).join("");
+.public-hero:after{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+ background-image:radial-gradient(rgba(255,255,255,.55) .65px,transparent .65px);
+ background-size:18px 18px;mask-image:linear-gradient(90deg,transparent,black);
 }
-
-function openDocSetuWhatsApp(){
- const phone="918059482078";
- const name=currentUser?.user_metadata?.full_name||"Customer";
- const message=
-  "Namaste DocSetu! Mujhe aapki service ke sambandh mein madad chahiye.\n"+
-  "Customer: "+name+"\n"+
-  "Email: "+(currentUser?.email||"")+"\n"+
-  "Please contact me.";
-
- const url="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
- window.open(url,"_blank");
+.public-hero-copy{max-width:620px}
+.public-eyebrow{font-size:10px;letter-spacing:2px}
+.public-hero h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-2.2px;line-height:1.02}
+.public-hero-copy>p{font-size:16px;line-height:1.8;max-width:540px}
+.public-hero-actions button{border-radius:12px;box-shadow:0 8px 22px rgba(4,19,42,.14)}
+.public-hero-actions button:first-child{background:linear-gradient(135deg,#f2bd91,#e89b65)}
+.public-hero-actions .public-outline-btn{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.07)}
+.public-trust-line{font-size:11px;gap:12px 20px}
+.public-hero-art{min-height:330px}
+.hero-orbit{border-color:rgba(255,255,255,.19)}
+.hero-doc-card{border-radius:19px;box-shadow:0 30px 80px rgba(2,13,31,.38);transform:rotate(4deg);transition:transform .35s ease}
+.public-hero:hover .hero-doc-card{transform:translateY(-5px) rotate(1deg)}
+.hero-float{border:1px solid rgba(16,42,86,.07);box-shadow:0 14px 34px rgba(2,13,31,.20);border-radius:12px}
+.public-search-card{
+ border-radius:18px;padding:18px 22px;box-shadow:0 18px 48px rgba(16,42,86,.10);
+ border-color:#e8edf5;backdrop-filter:blur(12px)
 }
- async function openCustomerProfile(){
-  if(!currentUser || !db) return;
-
-  const sections = [
-    "newEnquiryBox",
-    "myEnquiriesBox",
-    "customerPaymentsBox",
-    "customerOrdersBox",
-    "makePaymentBox",
-    "lockerDocuments"
-  ];
-
-  sections.forEach(id=>{
-    const box=document.getElementById(id);
-    if(box) box.style.display="none";
-  });
-
-  const profileBox=document.getElementById("customerProfileBox");
-  profileBox.style.display="block";
-
-  document.getElementById("profileEmail").value =
-    currentUser.email || "";
-
-  document.getElementById("profileMessage").textContent="Loading...";
-
-  const {data,error}=await db
-    .from("profiles")
-    .select("full_name,phone")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  if(error){
-    document.getElementById("profileMessage").textContent=error.message;
-    return;
-  }
-
-  document.getElementById("profileFullName").value=data?.full_name || "";
-  document.getElementById("profilePhone").value=data?.phone || "";
-  document.getElementById("profileMessage").textContent="";
-  }
- async function saveCustomerProfile(){
-  if(!currentUser || !db) return;
-
-  const full_name=document.getElementById("profileFullName").value.trim();
-  const phone=document.getElementById("profilePhone").value.trim();
-  const message=document.getElementById("profileMessage");
-
-  if(!full_name || !phone){
-    message.textContent="Name aur mobile number dono bharein.";
-    return;
-  }
-
-  const {error}=await db
-    .from("profiles")
-    .update({full_name,phone})
-    .eq("id",currentUser.id);
-
-  if(error){
-    message.textContent="Error: "+error.message;
-    return;
-  }
-
-  message.textContent="Profile successfully updated!";
+.public-search-card h2{font-size:20px;letter-spacing:-.4px}
+.public-search-control{border-radius:12px;background:#f9fbfe}
+.public-search-control input{background:transparent}
+.public-search-control button{border-radius:9px}
+.public-section{padding-top:58px}
+.public-section-heading h2,.public-why-section h2{letter-spacing:-.8px}
+.public-department-grid{gap:18px}
+.public-department{
+ position:relative;overflow:hidden;border-radius:18px;padding:24px;
+ box-shadow:0 8px 24px rgba(16,42,86,.035);
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
 }
- 
- async function openOrderTimeline(){
-  if(!currentUser || !db) return;
-
-  const sections = [
-    "newEnquiryBox",
-    "myEnquiriesBox",
-    "customerPaymentsBox",
-    "customerOrdersBox",
-    "customerProfileBox",
-    "makePaymentBox"
-  ];
-
-  sections.forEach(id=>{
-    const el=document.getElementById(id);
-    if(el) el.style.display="none";
-  });
-
-  const box=document.getElementById("orderTimelineBox");
-  box.style.display="block";
-
-  const content=document.getElementById("orderTimelineContent");
-  content.textContent="Loading orders...";
-
-  const {data:orders,error}=await db
-    .from("orders")
-    .select("id,service_name,work_status,payment_status,created_at")
-    .eq("user_id",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    content.textContent="Error: "+error.message;
-    return;
-  }
-
-  if(!orders || orders.length===0){
-    content.textContent="Abhi koi order nahi hai.";
-    return;
-  }
-
-  content.innerHTML="";
-
-  for(const order of orders){
-    const card=document.createElement("div");
-    card.className="service";
-
-    const heading=document.createElement("h4");
-    heading.textContent=order.service_name;
-
-    const payment=document.createElement("p");
-    payment.textContent="Payment: "+(order.payment_status||"Pending");
-
-    const work=document.createElement("p");
-    work.textContent="Work Status: "+(order.work_status||"Pending");
-
-    const date=document.createElement("p");
-    date.textContent="Order Date: "+(
-      order.created_at
-      ? new Date(order.created_at).toLocaleDateString("en-IN")
-      : "-"
-    );
-
-    const history=document.createElement("div");
-    history.textContent="Loading timeline...";
-
-    card.append(heading,payment,work,date,history);
-    content.appendChild(card);
-
-    const {data:events,error:eventError}=await db
-      .from("order_status_history")
-      .select("status,note,created_at")
-      .eq("order_id",order.id)
-      .order("created_at",{ascending:true});
-
-    history.innerHTML="";
-
-    if(eventError){
-      history.textContent="Timeline error: "+eventError.message;
-    }else if(!events || events.length===0){
-      history.textContent="Abhi status history available nahi hai.";
-    }else{
-      events.forEach(event=>{
-        const item=document.createElement("p");
-        item.textContent="✓ "+event.status+
-          (event.note?" — "+event.note:"")+
-          " ("+new Date(event.created_at).toLocaleString("en-IN")+")";
-        history.appendChild(item);
-      });
-    }
-  }
- }
- 
-async function openReferralDashboard(){
-  if(!currentUser || !db) return;
-
-  const sections = [
-    "newEnquiryBox",
-    "myEnquiriesBox",
-    "customerPaymentsBox",
-    "customerOrdersBox",
-    "customerProfileBox",
-    "makePaymentBox",
-    "orderTimelineBox",
-    "lockerDocuments"
-  ];
-
-  sections.forEach(id=>{
-    const box=document.getElementById(id);
-    if(box) box.style.display="none";
-  });
-
-  const referralBox=document.getElementById("customerReferralBox");
-  referralBox.style.display="block";
-
-  document.getElementById("myReferralCode").textContent="Loading...";
-  document.getElementById("referralList").textContent="Loading referrals...";
-
-  const {data:profile,error}=await db
-    .from("profiles")
-    .select("referral_code")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  if(error || !profile){
-    document.getElementById("myReferralCode").textContent="Error loading code";
-    return;
-  }
-
-  const code=profile.referral_code;
-
-  document.getElementById("myReferralCode").textContent=code || "Not available";
-
-  const link=window.location.origin+
-    window.location.pathname+"?ref="+encodeURIComponent(code);
-
-  document.getElementById("myReferralLink").value=link;
-
-  const {data:referrals,error:refError}=await db
-    .from("customer_to_customer_referrals")
-    .select("id,referred_user_id,created_at")
-    .eq("referrer_id",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(refError){
-    document.getElementById("referralList").textContent=refError.message;
-    return;
-  }
-
-  const list=referrals || [];
-
-  document.getElementById("totalReferrals").textContent=list.length;
-
-  if(!list.length){
-    document.getElementById("referralList").textContent="Abhi koi referral nahi hai.";
-    return;
-  }
-
-  document.getElementById("referralList").innerHTML=list.map((r,i)=>`
-    <div class="service">
-      <strong>Referral ${i+1}</strong>
-      <p>Date: ${new Date(r.created_at).toLocaleDateString("en-IN")}</p>
-    </div>
-  `).join("");
+.public-department:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-85px;top:-95px;background:rgba(40,97,168,.045)}
+.public-department:hover{transform:translateY(-4px);box-shadow:var(--shadow-card);border-color:#cbd9eb}
+.department-icon{border-radius:15px;box-shadow:inset 0 0 0 1px rgba(40,97,168,.05)}
+.public-department h3{letter-spacing:-.5px}
+.public-department>button{border-radius:10px;box-shadow:0 7px 16px rgba(16,42,86,.12)}
+.public-service-grid{gap:14px}
+.public-service-card{
+ position:relative;border-radius:16px;padding:18px;min-height:188px;
+ box-shadow:0 6px 20px rgba(16,42,86,.035);
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.public-service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-card);border-color:#c9d8eb}
+.public-service-card .service-type{letter-spacing:1.1px}
+.public-service-card h4{font-size:16px;letter-spacing:-.25px}
+.public-service-card .service-price{font-size:16px}
+.public-service-card button{border-radius:10px;background:#edf3fb;color:#17365d}
+.public-service-card button:hover{background:#2861a8;color:#fff}
+.public-empty-state{border-radius:14px;background:#fff;padding:28px}
+.public-info-grid{gap:18px;margin-top:34px}
+.public-updates-panel,.public-track-panel{border-radius:18px;box-shadow:0 8px 24px rgba(16,42,86,.04)}
+.public-updates-panel{padding:25px}
+.public-track-panel{padding:25px;background:linear-gradient(145deg,#102a56,#183d70)}
+.public-why-section{padding:50px 4px;gap:34px}
+.public-why-grid>div{border-radius:14px;box-shadow:0 6px 18px rgba(16,42,86,.035)}
+.public-bottom-cta{border:1px solid #dce6f2;border-radius:18px;padding:28px;background:linear-gradient(120deg,#edf3fb,#f8faff)}
+.public-bottom-cta button{border-radius:11px;box-shadow:0 9px 22px rgba(16,42,86,.13)}
+.customer-home-panel{box-shadow:0 16px 46px rgba(16,42,86,.07);border-color:#e4eaf2}
+.customer-primary-cta{border-radius:12px;box-shadow:0 8px 18px rgba(40,97,168,.16)}
+.customer-category-grid button{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.customer-category-grid button:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,42,86,.08);border-color:#c8d8eb}
+.customer-mini-order{border-radius:14px}
+footer{max-width:1240px;margin:0 auto;color:#78879b;font-size:12px}
+@media(max-width:760px){
+ header{min-height:68px;padding:10px 14px}
+ .container{margin:14px auto;padding:0 13px}
+ .public-hero{border-radius:19px;padding:31px 20px 18px}
+ .public-hero h1{font-size:clamp(36px,9vw,48px);letter-spacing:-1.5px}
+ .public-hero-copy>p{font-size:14px;line-height:1.7}
+ .public-hero-art{min-height:235px}
+ .public-search-card{border-radius:15px;padding:16px}
+ .public-section{padding-top:42px}
+ .public-department{border-radius:15px}
+ .public-service-card{border-radius:13px}
+ .public-info-grid{margin-top:22px}
+ .public-why-section{padding:38px 2px}
+}
+@media(max-width:460px){
+ header h2{font-size:19px}
+ header small{font-size:9px}
+ nav{gap:5px}
+ nav button{font-size:11px;padding:9px 10px}
+ .public-hero{padding:27px 16px 12px}
+ .public-hero-actions button{padding:12px 13px;font-size:12px}
+ .public-trust-line{font-size:10px}
+ .public-service-grid{gap:8px}
+ .public-service-card{padding:12px;min-height:184px}
+ .public-service-card h4{font-size:13px}
+ .public-service-card .service-price{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-function copyMyReferralCode(){
-  const code=document.getElementById("myReferralCode").textContent;
-  if(!code || code==="Loading..." || code==="Not available"){
-    alert("Referral code available nahi hai.");
-    return;
-  }
-  navigator.clipboard.writeText(code)
-    .then(()=>alert("Referral code copied!"))
-    .catch(()=>alert("Copy nahi hua. Code manually copy karein."));
-}
 
-function copyMyReferralLink(){
-  const link=document.getElementById("myReferralLink").value;
-  if(!link){
-    alert("Referral link available nahi hai.");
-    return;
-  }
-  navigator.clipboard.writeText(link)
-    .then(()=>alert("Referral link copied!"))
-    .catch(()=>alert("Copy nahi hua. Link manually copy karein."));
-}
- 
-function customerTab(tab){
- el("newEnquiryBox").classList.toggle("hidden",tab!=="new");
- el("myEnquiriesBox").classList.toggle("hidden",tab!=="mine");
- el("customerPaymentsBox").classList.toggle("hidden",tab!=="payments");
- el("customerOrdersBox").classList.toggle("hidden",tab!=="orders");
- el("makePaymentBox").classList.add("hidden");
-
- if(tab==="mine")loadMyEnquiries();
- if(tab==="payments")loadCustomerPayments();
- if(tab==="orders")loadCustomerOrders();
-}
- async function loadMyEnquiries(){
- const box=el("myEnquiries");box.textContent="Loading...";
- const {data,error}=await db.from("enquiries")
-  .select("*").eq("user_id",currentUser.id)
-  .order("created_at",{ascending:false});
- if(error){box.textContent=error.message;return}
- currentEnquiries=data||[];
- if(!currentEnquiries.length){box.innerHTML="<p>Abhi koi enquiry nahi hai.</p>";return}
- box.innerHTML=currentEnquiries.map(item=>`
-  <div class="service">
-   <h3>${esc(item.service_name)}</h3>
-   <p>${esc(item.description)}</p>
-   <p>Mobile: ${esc(item.phone)}</p>
-   <p>Status: <span class="status">${esc(item.status)}</span></p>
-   <p>Fee: <strong>${money(item.fee)}</strong></p>
-   <small class="muted">${new Date(item.created_at).toLocaleString("en-IN")}</small>
-  </div>`).join("");
- }
- async function loadCustomerPayments(){
- const box=el("customerPayments");box.textContent="Loading...";
- const [enqRes,payRes,setRes]=await Promise.all([
-  db.from("enquiries").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
-  db.from("payments").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
-  db.from("payment_settings").select("*").eq("id",true).maybeSingle()
- ]);
- if(enqRes.error){box.textContent=enqRes.error.message;return}
- if(payRes.error){box.textContent=payRes.error.message;return}
- if(setRes.error){box.textContent=setRes.error.message;return}
- currentEnquiries=enqRes.data||[];
- customerPaymentRecords=payRes.data||[];
- paymentSettings=setRes.data;
- if(!currentEnquiries.length){box.innerHTML="<p>Abhi koi enquiry nahi hai.</p>";return}
-
- box.innerHTML=currentEnquiries.map(enq=>{
-  const p=customerPaymentRecords.find(x=>x.enquiry_id===enq.id);
-  let action="";
-  if(Number(enq.fee)>0){
-   if(p&&p.status==="Verified")action=`<p><span class="status">Payment Verified</span></p><button class="secondary" onclick="downloadPaymentReceipt('${esc(p.id)}')">Download Receipt</button>`;
-   else if(p&&p.status==="Pending")action='<p><span class="status">Payment Pending Verification</span></p>';
-   else action=`<button onclick="startPayment('${esc(enq.id)}')">${p&&p.status==="Rejected"?"Pay Again":"Pay Now"}</button>`;
-  }else{
-   action='<p class="muted">Admin ne abhi fee set nahi ki hai.</p>';
-  }
-  return `<div class="service">
-   <h3>${esc(enq.service_name)}</h3>
-   <p>Enquiry: ${esc(enq.description)}</p>
-   <p>Fee: <strong>${money(enq.fee)}</strong></p>
-   ${p?`<p>Payment: <span class="status">${esc(p.status)}</span></p><p>Transaction ID: ${esc(p.transaction_id)}</p>${p.admin_note?`<p>Admin Note: ${esc(p.admin_note)}</p>`:""}`:""}
-   ${action}
-  </div>`;
- }).join("");
-}
-
-async function startPayment(enquiryId){
- const enquiry=currentEnquiries.find(x=>x.id===enquiryId);
- if(!enquiry||Number(enquiry.fee)<=0){alert("Is enquiry ki fee abhi set nahi hai.");return}
- const old=customerPaymentRecords.find(x=>x.enquiry_id===enquiryId);
- if(old&&old.status==="Pending"){alert("Aapka payment pehle se verification ke liye bheja hua hai.");return}
- if(old&&old.status==="Verified"){alert("Ye payment pehle hi verify ho chuka hai.");return}
- selectedPaymentEnquiry=enquiry;
- el("customerPaymentsBox").classList.add("hidden");
- el("makePaymentBox").classList.remove("hidden");
- msg("paymentMessage","");
- el("transactionId").value="";
- el("paymentFile").value="";
- el("paymentDetails").innerHTML=`
-  <div class="notice">
-   <strong>${esc(enquiry.service_name)}</strong><br>
-   Enquiry Fee: <strong>${money(enquiry.fee)}</strong>
-  </div>`;
- el("paymentInstructions").textContent=paymentSettings?.instructions||"Payment karne ke baad screenshot upload karein.";
- 
-el("paymentQR").innerHTML="";
-el("paymentQR").classList.remove("hidden");
-
-if(paymentSettings?.upi_id && window.QRCode){
- const upi=`upi://pay?pa=${encodeURIComponent(paymentSettings.upi_id)}&pn=${encodeURIComponent(paymentSettings.account_name||"DocSetu")}&am=${Number(enquiry.fee).toFixed(2)}&cu=INR`;
- new QRCode(el("paymentQR"),{text:upi,width:190,height:190});
-}else if(paymentSettings?.qr_image_url){
- el("paymentQR").innerHTML=`<img src="${esc(paymentSettings.qr_image_url)}" alt="Payment QR">`;
-}else{
- el("paymentQR").innerHTML="<p>Admin ne abhi UPI details set nahi ki hain.</p>";
-}
-}
-
-function closePayment(){
- el("makePaymentBox").classList.add("hidden");
- el("customerPaymentsBox").classList.remove("hidden");
-}
-
-async function submitPayment(){
- if(!selectedPaymentEnquiry||!currentUser)return;
-
- const transactionId=el("transactionId").value.trim();
- const file=el("paymentFile").files[0];
-
- if(!transactionId||!file){
-  msg("paymentMessage","Transaction ID aur screenshot dono zaroori hain.",true);
-  return;
- }
- if(!file.type.startsWith("image/")){
-  msg("paymentMessage","Sirf image upload karein.",true);
-  return;
- }
- if(file.size>5*1024*1024){
-  msg("paymentMessage","Image 5 MB se chhoti honi chahiye.",true);
-  return;
- }
-
- msg("paymentMessage","Payment proof upload ho raha hai...");
-
- const path=currentUser.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
- const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file);
- if(uploadError){
-  msg("paymentMessage",uploadError.message,true);
-  return;
- }
-
- const {error}=await db.from("payments").insert({
-  user_id:currentUser.id,
-  enquiry_id:selectedPaymentEnquiry.id,
-  amount:Number(selectedPaymentEnquiry.fee),
-  transaction_id:transactionId,
-  screenshot_path:path,
-  status:"Pending"
- });
-
- if(error){
-  msg("paymentMessage",error.message,true);
-  return;
- }
-
- msg("paymentMessage","Payment proof submit ho gaya. Admin verification karega.");
- await loadCustomerPayments();
- closePayment();
-}
-
-async function loadPaymentSettings(){
- const {data,error}=await db.from("payment_settings")
-  .select("*").eq("id",true).maybeSingle();
-
- if(error){
-  console.error(error);
-  return;
- }
- paymentSettings=data;
-
- if(data){
-  el("settingUpi").value=data.upi_id||"";
-  el("settingName").value=data.account_name||"";
-  el("settingQR").value=data.qr_image_url||"";
-  el("settingInstructions").value=data.instructions||"";
- }
-}
-
-async function savePaymentSettings(){
- const values={
-  upi_id:el("settingUpi").value.trim(),
-  account_name:el("settingName").value.trim(),
-  qr_image_url:el("settingQR").value.trim()||null,
-  instructions:el("settingInstructions").value.trim()
- };
-
- msg("settingsMessage","Settings save ho rahi hain...");
-
- const {error}=await db.from("payment_settings")
-  .update(values).eq("id",true);
-
- if(error){
-  msg("settingsMessage",error.message,true);
-  return;
- }
-
- paymentSettings={...paymentSettings,...values};
- msg("settingsMessage","Payment settings save ho gayi hain.");
- }
- async function loadAdminPayments(){
- const box=el("adminPayments");
- box.textContent="Loading...";
-
- const {data,error}=await db.from("payments")
-  .select("*").order("created_at",{ascending:false});
-
- if(error){
-  box.textContent=error.message;
-  return;
- }
-
- if(!data?.length){
-  box.innerHTML="<p>Abhi koi payment nahi hai.</p>";
-  return;
- }
-
- let html="";
-
- for(const p of data){
-  const {data:urlData}=await db.storage.from(BUCKET)
-   .createSignedUrl(p.screenshot_path,3600);
-
-  html+=`
-   <div class="service">
-    <h3>Payment: ${money(p.amount)}</h3>
-    <p>User ID: ${esc(p.user_id)}</p>
-    <p>Enquiry ID: ${esc(p.enquiry_id)}</p>
-    <p>Transaction ID: ${esc(p.transaction_id)}</p>
-    <p>Status: <span class="status">${esc(p.status)}</span></p>
-    ${urlData?.signedUrl?`<p><a href="${esc(urlData.signedUrl)}" target="_blank" rel="noopener">View Screenshot</a></p>`:"<p>Screenshot unavailable</p>"}
-    ${p.admin_note?`<p>Admin Note: ${esc(p.admin_note)}</p>`:""}
-    ${p.status==="Pending"?`
-     <label>Admin Note</label>
-     <input id="note_${esc(p.id)}" placeholder="Optional note">
-     <button class="success" onclick="reviewPayment('${esc(p.id)}','Verified')">Verify</button>
-     <button class="danger" onclick="reviewPayment('${esc(p.id)}','Rejected')">Reject</button>
-    `:""}
-   </div>`;
- }
-
- box.innerHTML=html;
- }
- 
- async function reviewPayment(id,status){
- const note=el("note_"+id)?.value.trim()||"";
-
- if(!confirm("Payment ko "+status+" karna hai?"))return;
-
- const {error}=await db.from("payments").update({
-  status,
-  admin_note:note,
-  verified_by:currentUser.id,
-  verified_at:new Date().toISOString()
- }).eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- await loadAdminPayments();
-}
-
-function adminTab(tab){
- el("adminEnquiriesBox").classList.toggle("hidden",tab!=="enquiries");
- el("serviceManagerBox").classList.toggle("hidden",tab!=="services");
- el("adminPaymentsBox").classList.toggle("hidden",tab!=="payments");
- el("paymentSettingsBox").classList.toggle("hidden",tab!=="settings");
- el("adminDocumentsBox").classList.toggle("hidden",tab!=="documents");
- el("staffManagementBox").classList.toggle("hidden",tab!=="staff");
- el("ordersManagementBox").classList.toggle("hidden",tab!=="orders");
- el("staffFinanceBox").classList.toggle("hidden",tab!=="staffFinance");
-
- if(tab==="enquiries")loadAllEnquiries();
- if(tab==="services")loadServiceManager();
- if(tab==="payments")loadAdminPayments();
- if(tab==="settings")loadPaymentSettings();
- if(tab==="documents")loadAdminLockerDocuments();
- if(tab==="staff")loadStaffMembers();
- if(tab==="staffFinance")loadStaffFinanceAdmin();
- if(tab==="orders")loadAdminOrders();
-}
- 
-async function updateOrderStatus(orderId){
- const paymentStatus=el("payment_"+orderId).value;
- const workStatus=el("work_"+orderId).value;
-
- // Purana status nikalo
- const {data:oldOrder,error:fetchError}=await db
-  .from("orders")
-  .select("payment_status,work_status")
-  .eq("id",orderId)
-  .single();
-
- if(fetchError){
-  alert("Old status load nahi hua: "+fetchError.message);
-  return;
- }
-
- // Order update karo
- const {error}=await db
-  .from("orders")
-  .update({
-   payment_status:paymentStatus,
-   work_status:workStatus
-  })
-  .eq("id",orderId);
-
- if(error){
-  alert("Update failed: "+error.message);
-  return;
- }
-
- // Sirf changed status ki history banao
- const history=[];
-
- if(oldOrder.payment_status!==paymentStatus){
-  history.push({
-   order_id:orderId,
-   status:"Payment: "+paymentStatus,
-   note:"Admin ne payment status update kiya."
-  });
- }
-
- if(oldOrder.work_status!==workStatus){
-  history.push({
-   order_id:orderId,
-   status:"Work: "+workStatus,
-   note:"Admin ne work status update kiya."
-  });
- }
-
- if(history.length){
-  const {data:{user}}=await db.auth.getUser();
-
-  history.forEach(item=>{
-   item.changed_by=user?.id||null;
-  });
-
-  const {error:historyError}=await db
-   .from("order_status_history")
-   .insert(history);
-
-  if(historyError){
-   alert("Order update ho gaya, lekin timeline save nahi hui: "+historyError.message);
-   loadAdminOrders();
-   return;
-  }
- }
-
- alert("Order aur timeline successfully update ho gaye!");
- loadAdminOrders();
-}
- 
-async function loadAdminOrders(){
- const box=el("adminOrdersList");
- box.textContent="Orders load ho rahe hain...";
-
- const {data,error}=await db
-  .from("orders")
-  .select("id,enquiry_id,user_id,service_name,amount,payment_status,work_status,created_at")
-  .order("created_at",{ascending:false});
-
- if(error){
-  box.textContent="Error: "+error.message;
-  return;
- }
-
- const orders=data||[];
-
- if(!orders.length){
-  box.innerHTML="<p>Abhi koi order nahi hai.</p>";
-  return;
- }
-
- 
-box.innerHTML=orders.map(o=>`
-  <div class="service">
-   <strong>${esc(o.service_name||"Service")}</strong>
-   <p>Order ID: ${esc(o.id)}</p>
-   <button onclick="GenUI.copy('${esc(o.id)}')">Copy Order ID</button>
-   <p>Amount: ₹${Number(o.amount||0).toFixed(2)}</p>
-
-   <p>Payment Status:</p>
-   <select id="payment_${esc(o.id)}">
-    <option value="unpaid" ${o.payment_status==="unpaid"?"selected":""}>Unpaid</option>
-    <option value="paid" ${o.payment_status==="paid"?"selected":""}>Paid</option>
-    <option value="refunded" ${o.payment_status==="refunded"?"selected":""}>Refunded</option>
-   </select>
-
-   <p>Work Status:</p>
-   <select id="work_${esc(o.id)}">
-    <option value="pending" ${o.work_status==="pending"?"selected":""}>Pending</option>
-    <option value="assigned" ${o.work_status==="assigned"?"selected":""}>Assigned</option>
-    <option value="in_progress" ${o.work_status==="in_progress"?"selected":""}>In Progress</option>
-    <option value="waiting_for_documents" ${o.work_status==="waiting_for_documents"?"selected":""}>Waiting for Documents</option>
-    <option value="completed" ${o.work_status==="completed"?"selected":""}>Completed</option>
-    <option value="on_hold" ${o.work_status==="on_hold"?"selected":""}>On Hold</option>
-   </select>
-
-   <button onclick="updateOrderStatus('${esc(o.id)}')">Update Status</button>
-
-   <p>Date: ${o.created_at?new Date(o.created_at).toLocaleString("en-IN"):"—"}</p>
-  </div>
- `).join("");
-}
+.docsetu-backtop{position:fixed;right:18px;bottom:18px;z-index:90;width:
  
  
- async function loadStaffMembers(){
- const box=el("staffList");
- box.textContent="Staff load ho rahe hain...";
-
- const {data,error}=await db
-  .from("staff_members")
-  .select("id,full_name,phone,designation,is_active,commission_percent")
-  .order("created_at",{ascending:false});
-
- if(error){
-  box.textContent="Error: "+error.message;
-  return;
- }
-
- const staff=data||[];
-
- el("staffSelect").innerHTML=
-  '<option value="">Staff select karein</option>'+
-  staff.filter(s=>s.is_active).map(s=>
-   `<option value="${esc(s.id)}">${esc(s.full_name)} - ${esc(s.designation||"Staff")}</option>`
-  ).join("");
-
- if(!staff.length){
-  box.innerHTML="<p>Abhi koi staff member nahi hai.</p>";
-  return;
- }
-
- box.innerHTML=staff.map(s=>`
-  <div class="service">
-   <strong>${esc(s.full_name)}</strong>
-   <p>Phone: ${esc(s.phone||"—")}</p>
-   <p>Designation: ${esc(s.designation||"Staff")}</p>
-   <p>Status: ${s.is_active?"Active":"Inactive"}</p>
-   <p>Commission: ${Number(s.commission_percent||0)}%</p>
-  </div>
- `).join("");
- el("staffCommissionSettings").innerHTML=staff.map(s=>`
-  <div class="service">
-   <strong>${esc(s.full_name)}</strong>
-   <label>Commission %</label>
-   <input id="commission_${esc(s.id)}" type="number" min="0" max="100" step="0.01" value="${Number(s.commission_percent||0)}">
-   <button onclick="saveStaffCommission('${esc(s.id)}')">Save Percentage</button>
-  </div>
- `).join("");
- adminStaffCache=staff;
- renderManualDistribution();
-   }
- async function assignStaffTask(){
- const orderId=el("staffOrderId").value.trim();
- const staffId=el("staffSelect").value;
- const notes=el("staffTaskNotes").value.trim();
-
- if(!orderId||!staffId){
-  msg("staffMessage","Order ID aur Staff select karein.",true);
-  return;
- }
-
- msg("staffMessage","Task assign ho raha hai...");
-
- const {data,error}=await db.rpc("assign_order_to_staff",{
-  input_order_id:orderId,
-  input_staff_id:staffId,
-  input_notes:notes||null
- });
-
- if(error){
-  msg("staffMessage",error.message,true);
-  return;
- }
-
- msg("staffMessage","Task successfully assign ho gaya. Task ID: "+data);
- el("staffOrderId").value="";
- el("staffTaskNotes").value="";
-}
-async function saveStaffCommission(staffId){
- const value=Number(el("commission_"+staffId).value);
- if(!Number.isFinite(value)||value<0||value>100){alert("Commission 0 se 100 ke beech honi chahiye.");return}
- const {error}=await db.from("staff_members").update({commission_percent:value}).eq("id",staffId);
- if(error){alert("Commission save nahi hua: "+error.message);return}
- alert("Commission percentage save ho gaya.");
- loadStaffMembers();
- }
- async function loadBulkOrders(){
- const box=el("bulkOrdersList"); box.textContent="Orders load ho rahe hain...";
- const [{data:orders,error:oerr},{data:tasks,error:terr}] = await Promise.all([
-  db.from("orders").select("id,service_name,amount,work_status,created_at").order("created_at",{ascending:true}),
-  db.from("staff_tasks").select("order_id,task_status")
- ]);
- if(oerr||terr){box.textContent="Load error: "+(oerr?.message||terr?.message);return}
- const activeIds=new Set((tasks||[]).filter(t=>t.task_status!=="Completed").map(t=>t.order_id));
- bulkAvailableOrders=(orders||[]).filter(o=>!activeIds.has(o.id)&&o.work_status!=="completed");
- if(!bulkAvailableOrders.length){box.innerHTML="<p>Koi unassigned/pending order nahi mila.</p>";return}
- box.innerHTML='<label><input type="checkbox" id="bulkSelectAll" onchange="toggleBulkOrders(this.checked)" style="width:auto;margin-right:8px">Select All</label>'+bulkAvailableOrders.map(o=>`
-  <label class="service" style="display:block;font-weight:normal">
-   <input class="bulk-order-check" type="checkbox" value="${esc(o.id)}" style="width:auto;margin-right:8px">
-   <strong>${esc(o.service_name||"Service")}</strong> — ${money(o.amount)}<br>
-   <small>${esc(o.work_status||"pending")} · ${new Date(o.created_at).toLocaleDateString("en-IN")} · ${esc(o.id)}</small>
-  </label>`).join("");
-}
-function toggleBulkOrders(checked){document.querySelectorAll(".bulk-order-check").forEach(x=>x.checked=checked)}
-function renderManualDistribution(){
- const box=el("manualDistributionBox");
- if(el("bulkDistribution").value!=="manual"){box.innerHTML="";return}
- const staff=adminStaffCache.filter(s=>s.is_active);
- box.innerHTML=staff.map(s=>`<label>${esc(s.full_name)} — orders count</label><input class="manual-staff-count" data-staff-id="${esc(s.id)}" type="number" min="0" step="1" value="0">`).join("");
-}
-async function runBulkAssignment(){
- const orderIds=[...document.querySelectorAll(".bulk-order-check:checked")].map(x=>x.value);
- const staff=adminStaffCache.filter(s=>s.is_active);
- const staffIds=staff.map(s=>s.id);
- if(!orderIds.length||!staffIds.length){msg("bulkAssignMessage","Orders aur active staff select karein.",true);return}
- const distribution=el("bulkDistribution").value;
- let counts=null;
- if(distribution==="manual"){
-  counts={};let sum=0;
-  document.querySelectorAll(".manual-staff-count").forEach(x=>{const n=Number(x.value);if(!Number.isInteger(n)||n<0){sum=-999;return}counts[x.dataset.staffId]=n;sum+=n});
-  if(sum!==orderIds.length){msg("bulkAssignMessage","Manual counts ka total selected orders ke barabar hona chahiye.",true);return}
- }
- if(!confirm(`${orderIds.length} orders ko ${staff.length} staff members mein assign karna hai?`))return;
- msg("bulkAssignMessage","Bulk assignment chal raha hai...");
- const {data,error}=await db.rpc("bulk_assign_orders",{
-  input_order_ids:orderIds,input_staff_ids:staffIds,input_distribution:distribution,
-  input_manual_counts:counts,input_notes:el("bulkAssignNotes").value.trim()||null
- });
- if(error){msg("bulkAssignMessage",error.message,true);return}
- msg("bulkAssignMessage",`${data} orders successfully assign ho gaye.`);
- await loadBulkOrders();
- await loadAdminOrders();
-}
-
-async function loadStaffDashboard(){
- const [taskRes,earningRes,payoutRes]=await Promise.all([
-  db.from("staff_tasks").select("id,order_id,task_status,notes,assigned_at,updated_at").eq("staff_id",currentUser.id).order("assigned_at",{ascending:false}),
-  db.from("staff_commission_ledger").select("id,order_id,entry_type,base_amount,commission_percent,earning_amount,note,created_at").eq("staff_id",currentUser.id).order("created_at",{ascending:false}),
-  db.from("staff_payouts").select("id,amount,payment_method,transaction_reference,remarks,paid_at").eq("staff_id",currentUser.id).order("paid_at",{ascending:false})
- ]);
- if(taskRes.error||earningRes.error||payoutRes.error){el("staffTasksList").textContent="Dashboard load error: "+(taskRes.error?.message||earningRes.error?.message||payoutRes.error?.message);return}
- currentStaffTasks=taskRes.data||[];
- const orderIds=[...new Set(currentStaffTasks.map(t=>t.order_id).filter(Boolean))];
- let orderMap={};
- if(orderIds.length){const {data,error}=await db.from("orders").select("id,service_name,amount,work_status,created_at").in("id",orderIds);if(error){el("staffTasksList").textContent=error.message;return}(data||[]).forEach(o=>orderMap[o.id]=o)}
- const tasks=currentStaffTasks;
- const count=status=>tasks.filter(t=>t.task_status===status).length;
- el("staffStats").innerHTML=[
-  ["Total Assigned",tasks.length],["In Progress",count("In Progress")],["Waiting",count("Waiting for Documents")],["Completed",count("Completed")]
- ].map(x=>`<div class="service"><small>${x[0]}</small><h2>${x[1]}</h2></div>`).join("");
- el("staffTasksList").innerHTML=tasks.length?tasks.map(t=>{const o=orderMap[t.order_id]||{};return `<div class="service"><strong>${esc(o.service_name||"Order")}</strong><p>Amount: ${money(o.amount)}</p><p>Order ID: ${esc(t.order_id)}</p><p>Assigned: ${new Date(t.assigned_at).toLocaleString("en-IN")}</p><p>Status: <strong>${esc(t.task_status)}</strong></p><label>Update Status</label><select id="staff_status_${esc(t.id)}"><option ${t.task_status==="Assigned"?"selected":""}>Assigned</option><option ${t.task_status==="In Progress"?"selected":""}>In Progress</option><option ${t.task_status==="Waiting for Documents"?"selected":""}>Waiting for Documents</option><option ${t.task_status==="Completed"?"selected":""}>Completed</option><option ${t.task_status==="On Hold"?"selected":""}>On Hold</option></select><input id="staff_note_${esc(t.id)}" placeholder="Update note (optional)"><button onclick="saveMyTaskStatus('${esc(t.id)}')">Save Status</button></div>`}).join(""):"<p>Abhi koi task assign nahi hua.</p>";
- const earnings=earningRes.data||[], payouts=payoutRes.data||[];
- const earned=earnings.reduce((a,x)=>a+Number(x.earning_amount||0),0), paid=payouts.reduce((a,x)=>a+Number(x.amount||0),0);
- el("staffFinanceSummary").innerHTML=`<div class="grid"><div class="service">Total Earned<h2>${money(earned)}</h2></div><div class="service">Total Paid<h2>${money(paid)}</h2></div><div class="service">Pending Balance<h2>${money(earned-paid)}</h2></div></div>`;
- el("staffEarningHistory").innerHTML="<h4>Earning History</h4>"+(earnings.length?earnings.map(x=>`<div class="service"><strong>${esc(x.entry_type)}</strong> — ${money(x.earning_amount)}<p>${esc(x.note||"")}</p><small>${new Date(x.created_at).toLocaleString("en-IN")}</small></div>`).join(""):"<p>No earnings recorded yet.</p>");
- el("staffPayoutHistory").innerHTML="<h4>Payment History</h4>"+(payouts.length?payouts.map(x=>`<div class="service"><strong>${money(x.amount)}</strong> · ${esc(x.payment_method)}<p>${esc(x.transaction_reference||"")} ${esc(x.remarks||"")}</p><small>${new Date(x.paid_at).toLocaleString("en-IN")}</small></div>`).join(""):"<p>No payouts recorded yet.</p>");
-}
-async function saveMyTaskStatus(taskId){
- const status=el("staff_status_"+taskId).value,note=el("staff_note_"+taskId).value.trim();
- const {error}=await db.rpc("update_my_task_status",{input_task_id:taskId,input_status:status,input_note:note||null});
- if(error){alert(error.message);return} alert("Task status updated."); await loadStaffDashboard();
-}
-
-async function loadStaffFinanceAdmin(){
- const [{data:staff,error:se},{data:ledger,error:le},{data:payouts,error:pe},{data:tasks,error:te}] = await Promise.all([
-  db.from("staff_members").select("id,full_name,commission_percent,is_active"),
-  db.from("staff_commission_ledger").select("staff_id,earning_amount,entry_type,created_at"),
-  db.from("staff_payouts").select("staff_id,amount,paid_at"),
-  db.from("staff_tasks").select("staff_id,task_status,assigned_at,updated_at")
- ]);
- if(se||le||pe||te){el("staffFinanceReport").textContent="Report error: "+(se?.message||le?.message||pe?.message||te?.message);return}
- adminStaffCache=staff||[];
- el("payoutStaffSelect").innerHTML=staff.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("");
- el("adjustStaffSelect").innerHTML=el("payoutStaffSelect").innerHTML;
- const now=Date.now(), day=86400000;
- el("staffFinanceReport").innerHTML=staff.map(s=>{
-  const earned=(ledger||[]).filter(x=>x.staff_id===s.id).reduce((a,x)=>a+Number(x.earning_amount||0),0);
-  const paid=(payouts||[]).filter(x=>x.staff_id===s.id).reduce((a,x)=>a+Number(x.amount||0),0);
-  const mine=(tasks||[]).filter(x=>x.staff_id===s.id);
-  const assignedSince=ms=>mine.filter(x=>new Date(x.assigned_at).getTime()>=now-ms).length;
-  const completedSince=ms=>mine.filter(x=>x.task_status==="Completed"&&new Date(x.updated_at).getTime()>=now-ms).length;
-  return `<div class="service"><strong>${esc(s.full_name)}</strong><p>Commission: ${Number(s.commission_percent||0)}%</p><p>Total Earned: ${money(earned)} · Paid: ${money(paid)} · Pending: <strong>${money(earned-paid)}</strong></p><p>Today: ${assignedSince(day)} assigned / ${completedSince(day)} completed</p><p>Last 7 days: ${assignedSince(7*day)} assigned / ${completedSince(7*day)} completed</p><p>Last 30 days: ${assignedSince(30*day)} assigned / ${completedSince(30*day)} completed</p></div>`;
- }).join("")||"No staff members found.";
- const {data:completed,error:ce}=await db.from("orders").select("id,service_name,amount,created_at,work_verified_at").eq("work_status","completed").is("work_verified_at",null).order("created_at",{ascending:false});
- if(ce){el("completedStaffWork").textContent=ce.message;return}
- el("completedStaffWork").innerHTML=(completed||[]).length?(completed||[]).map(o=>`<div class="service"><strong>${esc(o.service_name)}</strong><p>${money(o.amount)} · ${esc(o.id)}</p><label>Manual earning override (optional)</label><input id="verify_amount_${esc(o.id)}" type="number" min="0" step="0.01" placeholder="Blank = percentage automatic"><input id="verify_note_${esc(o.id)}" placeholder="Optional note"><button class="success" onclick="verifyStaffWork('${esc(o.id)}')">Verify & Generate Earning</button></div>`).join(""):"<p>No unverified completed staff work.</p>";
-}
-async function verifyStaffWork(orderId){
- const raw=el("verify_amount_"+orderId).value;
- const amount=raw===""?null:Number(raw);
- const note=el("verify_note_"+orderId).value.trim()||null;
- if(amount!==null&&(!Number.isFinite(amount)||amount<0)){alert("Valid amount enter karein.");return}
- const {error}=await db.rpc("admin_verify_staff_work",{input_order_id:orderId,input_manual_amount:amount,input_note:note});
- if(error){alert(error.message);return}
- alert("Work verified; staff earning generated."); await loadStaffFinanceAdmin();
-}
-async function recordStaffPayout(){
- const staffId=el("payoutStaffSelect").value,amount=Number(el("payoutAmount").value),method=el("payoutMethod").value;
- if(!staffId||!Number.isFinite(amount)||amount<=0){msg("staffFinanceMessage","Staff aur valid payment amount enter karein.",true);return}
- const {error}=await db.rpc("admin_record_staff_payout",{input_staff_id:staffId,input_amount:amount,input_method:method,input_reference:el("payoutReference").value.trim()||null,input_remarks:el("payoutRemarks").value.trim()||null});
- if(error){msg("staffFinanceMessage",error.message,true);return}
- msg("staffFinanceMessage","Staff payment successfully record ho gayi."); el("payoutAmount").value="";el("payoutReference").value="";el("payoutRemarks").value="";await loadStaffFinanceAdmin();
- }
- 
- async function addStaffAdjustment(){
- const staffId=el("adjustStaffSelect").value,amount=Number(el("adjustAmount").value),note=el("adjustNote").value.trim();
- if(!staffId||!Number.isFinite(amount)||amount===0||!note){alert("Staff, non-zero amount aur reason zaroori hain.");return}
- const {error}=await db.rpc("admin_add_staff_adjustment",{input_staff_id:staffId,input_amount:amount,input_note:note});
- if(error){alert(error.message);return}
- alert("Adjustment saved.");el("adjustAmount").value="";el("adjustNote").value="";await loadStaffFinanceAdmin();
-}
-
-async function loadAllEnquiries(){
- const box=el("adminEnquiries");
- box.textContent="Enquiries load ho rahi hain...";
-
- try {
-  const {data:enquiries,error}=await db
-   .from("enquiries")
-   .select("*")
-   .order("created_at",{ascending:false});
-
-  if(error) throw error;
-
-  allAdminEnquiries=enquiries||[];
-  allAdminProfiles=[];
-
-  const userIds=[
-   ...new Set(
-    allAdminEnquiries
-     .map(x=>x.user_id)
-     .filter(Boolean)
-   )
-  ];
-
-  if(userIds.length){
-   const {data:profiles,error:profileError}=await db
-    .from("profiles")
-    .select("id,full_name,email")
-    .in("id",userIds);
-
-   if(profileError) throw profileError;
-
-   allAdminProfiles=profiles||[];
-  }
-
-  renderAdminEnquiries();
-
- } catch(error){
-  console.error("Admin enquiries error:",error);
-  box.innerHTML=`
-   <p>Enquiries load nahi hui.</p>
-   <p>${esc(error.message||"Unknown error")}</p>
-   <button onclick="loadAllEnquiries()">Retry</button>
-  `;
- }
-}
- async function convertEnquiryToOrder(enquiryId){
- if(!confirm("Kya aap is enquiry ko Order mein convert karna chahte hain?"))return;
-
- const {data,error}=await db.rpc("convert_enquiry_to_order",{
-  input_enquiry_id:enquiryId
- });
-
- if(error){
-  alert("Conversion failed: "+error.message);
-  return;
- }
-
- el("staffOrderId").value=data;
-alert("Order successfully ready!\nOrder ID: "+data+"\nOrder ID Staff Assignment box mein bhi bhar di gayi hai.");
-}
-function renderAdminEnquiries(){
- const box=el("adminEnquiries");
- const search=(el("searchEnquiry")?.value||"").trim().toLowerCase();
- const status=el("statusFilter")?.value||"";
-
- const profileMap=new Map(
-  (allAdminProfiles||[]).map(p=>[p.id,p])
- );
-
- const rows=(allAdminEnquiries||[]).filter(x=>{
-  const profile=profileMap.get(x.user_id)||{};
-  const matchStatus=!status||x.status===status;
-
-  const searchable=[
-   x.service_name,
-   x.phone,
-   x.description,
-   x.user_id,
-   profile.full_name,
-   profile.email
-  ].join(" ").toLowerCase();
-
-  return matchStatus&&searchable.includes(search);
- });
-
- if(!rows.length){
-  box.innerHTML="<p>Koi enquiry nahi mili.</p>";
-  return;
- }
-
- box.innerHTML=`
- <div style="overflow-x:auto">
- <table>
-  <tr>
-   <th>Enquiry</th>
-   <th>Customer</th>
-   <th>Email</th>
-   <th>Mobile</th>
-   <th>Date</th>
-   <th>Fee</th>
-   <th>Status</th>
-   <th>Action</th>
-  </tr>
-
-  ${rows.map(x=>{
-   const profile=profileMap.get(x.user_id)||{};
-
-   return `
-   <tr>
-    <td>
-     <strong>${esc(x.service_name||"—")}</strong>
-     <br>${esc(x.description||"—")}
-    </td>
-
-    <td>${esc(profile.full_name||"—")}</td>
-    <td>${esc(profile.email||"—")}</td>
-    <td>${esc(x.phone||"—")}</td>
-    <td>${x.created_at?new Date(x.created_at).toLocaleDateString("en-IN"):"—"}</td>
-
-    <td>
-     <input type="number" min="0"
-      id="fee_${esc(x.id)}"
-      value="${Number(x.fee||0)}"
-      placeholder="Fee">
-    </td>
-
-    <td>
-     <select id="status_${esc(x.id)}">
-      ${["New","In Progress","Completed","Rejected"].map(s=>
-       `<option value="${s}" ${x.status===s?"selected":""}>${s}</option>`
-      ).join("")}
-     </select>
-    </td>
-
-    <td>
-     <button onclick="updateEnquiry('${esc(x.id)}')">Save</button>
-     <button onclick="convertEnquiryToOrder('${esc(x.id)}')">
-      Convert to Order
-     </button>
-    </td>
-   </tr>`;
-  }).join("")}
- </table>
- </div>
-
- <p>Total enquiries: ${rows.length}</p>
- `;
-}
- 
- 
-async function updateEnquiry(id){
- const fee=Number(el("fee_"+id).value);
- const status=el("status_"+id).value;
-
- if(!Number.isFinite(fee)||fee<0){
-  alert("Sahi fee enter karein.");
-  return;
- }
-
- const {error}=await db.from("enquiries")
-  .update({fee,status}).eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- alert("Enquiry update ho gayi.");
- await loadAllEnquiries();
-}
-
-async function loadServiceManager(){
- const box=el("serviceManagerList");
- box.textContent="Loading...";
-
- const {data,error}=await db.from("services")
-  .select("*").order("created_at",{ascending:false});
-
- if(error){
-  box.textContent=error.message;
-  return;
- }
-
- allServices=data||[];
-
- if(!allServices.length){
-  box.innerHTML="<p>Abhi koi service nahi hai. Upar se add karein.</p>";
-  return;
- }
-
- box.innerHTML=allServices.map(s=>`
-  <div class="service">
-   <h3>${esc(s.name)}</h3>
-   <p>${esc(s.description||"")}</p>
-   <p>Price: <strong>${money(s.price)}</strong></p>
-   <p>Status: <span class="status">${s.active?"Active":"Deactivated"}</span></p>
-
-   <label>Service Name</label>
-   <input id="sn_${esc(s.id)}" value="${esc(s.name)}">
-
-   <label>Description</label>
-   <textarea id="sd_${esc(s.id)}">${esc(s.description||"")}</textarea>
-
-   <label>Price</label>
-   <input type="number" min="0" id="sp_${esc(s.id)}" value="${Number(s.price||0)}">
-
-   <button onclick="editService('${esc(s.id)}')">Save Changes</button>
-   <button class="${s.active?"secondary":"success"}" onclick="updateService('${esc(s.id)}',${!s.active})">
-    ${s.active?"Deactivate":"Activate"}
-   </button>
-   <button class="danger" onclick="deleteService('${esc(s.id)}')">Permanent Delete</button>
-  </div>
- `).join("");
-}
-
-async function addService(){
- const name=el("newServiceName").value.trim();
- const description=el("newServiceDescription").value.trim();
- const price=Number(el("newServicePrice").value);
-
- if(!name||!el("newServicePrice").value||!Number.isFinite(price)||price<0){
-  msg("serviceMessage","Service name aur valid price bharein.",true);
-  return;
- }
-
- msg("serviceMessage","Service add ho rahi hai...");
-
- const {error}=await db.from("services").insert({
-  name,description,price,active:true
- });
-
- if(error){
-  msg("serviceMessage",error.message,true);
-  return;
- }
-
- el("newServiceName").value="";
- el("newServiceDescription").value="";
- el("newServicePrice").value="";
-
- msg("serviceMessage","Service successfully add ho gayi.");
- await loadServiceManager();
- await loadServices();
-}
-
-async function editService(id){
- const name=el("sn_"+id).value.trim();
- const description=el("sd_"+id).value.trim();
- const price=Number(el("sp_"+id).value);
-
- if(!name||!Number.isFinite(price)||price<0){
-  alert("Service name aur valid price enter karein.");
-  return;
- }
-
- const {error}=await db.from("services").update({
-  name,description,price
- }).eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- alert("Service update ho gayi.");
- await loadServiceManager();
- await loadServices();
-}
-
-async function updateService(id,active){
- const {error}=await db.from("services")
-  .update({active:Boolean(active)}).eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- await loadServiceManager();
- await loadServices();
-}
-
-async function deleteService(id){
- if(!confirm("Kya aap is service ko permanently delete karna chahte hain? Ye action wapas nahi hoga."))return;
-
- const {error}=await db.from("services").delete().eq("id",id);
-
- if(error){
-  alert("Delete nahi hui: "+error.message);
-  return;
- }
-
- alert("Service permanently delete ho gayi.");
- await loadServiceManager();
- await loadServices();
-}
-
- 
-async function uploadLockerDocument(){
- if(!currentUser){
-  msg("lockerMessage","Pehle login karein.",true);
-  return;
- }
-
- let docType=el("lockerDocType").value;
-
- if(docType==="Other Document"){
-  const otherName=el("lockerOtherName").value.trim();
-
-  if(!otherName){
-   msg("lockerMessage","Document ka naam likhein.",true);
-   return;
-  }
-
-  docType=otherName;
- }
-
- const files=Array.from(el("lockerFile").files);
-
- if(!docType){
-  msg("lockerMessage","Pehle document ka naam select karein.",true);
-  return;
- }
-
- if(!files.length){
-  msg("lockerMessage","Pehle file select karein.",true);
-  return;
- }
-
- const allowedTypes=[
-  "application/pdf",
-  "image/jpeg",
-  "image/png"
- ];
-
- for(const file of files){
-  if(!allowedTypes.includes(file.type)){
-   msg("lockerMessage","Sirf PDF, JPG aur PNG allowed hain.",true);
-   return;
-  }
- }
-
- // 10 MB total customer storage limit
- const LIMIT=10*1024*1024;
-
- const {data:existingFiles,error:listError}=await db.storage
-  .from(LOCKER_BUCKET)
-  .list(currentUser.id,{limit:1000});
-
- if(listError){
-  msg("lockerMessage","Storage check failed: "+listError.message,true);
-  return;
- }
-
- const existing=(existingFiles||[]).filter(f=>f.name);
-
- let usedBytes=0;
-
- for(const f of existing){
-  const size=Number(f.metadata?.size);
-
-  if(!Number.isFinite(size)){
-   msg("lockerMessage","Existing file size verify nahi ho paaya.",true);
-   return;
-  }
-
-  usedBytes+=size;
- }
-
- const newBytes=files.reduce((total,file)=>total+file.size,0);
-
- if(usedBytes+newBytes>LIMIT){
-  const usedMB=(usedBytes/1024/1024).toFixed(2);
-  const remainingMB=Math.max(0,(LIMIT-usedBytes)/1024/1024).toFixed(2);
-
-  msg(
-   "lockerMessage",
-   "10 MB limit! Used: "+usedMB+
-   " MB. Available: "+remainingMB+
-   " MB. Kuch purane documents delete karein.",
-   true
-  );
-  return;
- }
-
- msg("lockerMessage","Documents upload ho rahe hain...");
-
- const safeType=docType.replace(/[^a-zA-Z0-9_-]/g,"_");
-
- for(let i=0;i<files.length;i++){
-  const file=files[i];
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
-  const path=currentUser.id+"/"+safeType+"_"+
-   Date.now()+"_"+i+"_"+safeName;
-
-  const {error}=await db.storage
-   .from(LOCKER_BUCKET)
-   .upload(path,file);
-
-  if(error){
-   msg("lockerMessage",error.message,true);
-   await loadLockerDocuments();
-   return;
-  }
- }
-
- el("lockerFile").value="";
- el("lockerDocType").value="";
- el("lockerOtherName").value="";
- el("lockerOtherName").style.display="none";
-
- msg("lockerMessage",files.length+" document successfully upload ho gaye.");
-
- await loadLockerDocuments();
-  }
-
-
-async function loadLockerDocuments(){
- if(!currentUser)return;
-
- const box=el("lockerDocuments");
- box.innerHTML="Documents load ho rahe hain...";
-
- const {data:files,error}=await db.storage
-  .from(LOCKER_BUCKET)
-  .list(currentUser.id,{limit:1000});
-
- if(error){
-  box.textContent="Documents load nahi hue: "+error.message;
-  return;
- }
-
- const documents=(files||[]).filter(f=>f.name);
-
- let usedBytes=0;
- let sizeVerified=true;
-
- for(const file of documents){
-  const size=Number(file.metadata?.size);
-
-  if(Number.isFinite(size)){
-   usedBytes+=size;
-  }else{
-   sizeVerified=false;
-  }
- }
-
- const LIMIT=10*1024*1024;
- const remaining=Math.max(0,LIMIT-usedBytes);
-
- function sizeMB(bytes){
-  return (bytes/1024/1024).toFixed(2)+" MB";
- }
-
- const percent=Math.min(100,(usedBytes/LIMIT)*100);
-
- let html=`
-  <div class="service" style="margin-bottom:15px;">
-   <strong>🔒 My Document Storage</strong>
-   <p style="margin:8px 0;">
-    Used: ${sizeMB(usedBytes)} / 10.00 MB
-   </p>
-
-   <div style="background:#ddd;height:12px;border-radius:10px;overflow:hidden;">
-    <div style="background:#2861a8;width:${percent}%;height:12px;border-radius:10px;"></div>
-   </div>
-
-   <p style="margin:8px 0;">
-    Available: ${sizeMB(remaining)}
-   </p>
-
-   ${sizeVerified?"":"<small>Some file sizes verify nahi ho paaye.</small>"}
-  </div>
- `;
-
- if(!documents.length){
-  html+="<p>Abhi koi document upload nahi hai.</p>";
-  box.innerHTML=html;
-  return;
- }
-
- for(const file of documents){
-  const fileSize=Number(file.metadata?.size);
-  const sizeText=Number.isFinite(fileSize)
-   ?sizeMB(fileSize)
-   :"Size unavailable";
-
-  const safeName=esc(file.name);
-
-  html+=`
-   <div class="service" style="margin-bottom:10px;">
-    <strong>📄 ${safeName}</strong>
-    <br>
-    <small>${sizeText}</small>
-    <br><br>
-
-    <button onclick="downloadLockerDocument('${file.name}')">
-     Download
-    </button>
-
-    <button class="danger" onclick="deleteLockerDocument('${file.name}')">
-     Delete
-    </button>
-   </div>
-  `;
- }
-
- box.innerHTML=html;
- }
- async function downloadLockerDocument(name){
- const path=currentUser.id+"/"+name;
-
- const {data,error}=await db.storage
-  .from(LOCKER_BUCKET)
-  .createSignedUrl(path,60);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- window.open(data.signedUrl,"_blank");
- }
- 
-async function deleteLockerDocument(name){
- if(!confirm("Kya aap ye document delete karna chahte hain?"))return;
-
- const path=currentUser.id+"/"+name;
-
- const {error}=await db.storage
-  .from(LOCKER_BUCKET)
-  .remove([path]);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- alert("Document delete ho gaya.");
- await loadLockerDocuments();
-  }
- el("lockerDocType").addEventListener("change",function(){
- const otherBox=el("lockerOtherName");
-
- if(this.value==="Other Document"){
-  otherBox.style.display="block";
- }else{
-  otherBox.style.display="none";
-  otherBox.value="";
- }
-});
-async function loadAdminLockerDocuments(){
- const box=el("adminCustomerDocuments");
- box.textContent="Customer folders load ho rahe hain...";
-
- const {data:customers,error}=await db
-  .from("profiles")
-  .select("id,full_name,email")
-  .eq("role","customer");
-
- if(error){
-  box.textContent="Customers load nahi hue: "+error.message;
-  return;
- }
-
- if(!customers || !customers.length){
-  box.textContent="Koi customer nahi mila.";
-  return;
- }
-
- let html="";
-
- for(const customer of customers){
-  const {data:files,error:fileError}=await db.storage
-   .from(LOCKER_BUCKET)
-   .list(customer.id,{limit:100});
-
-  const count=files ? files.length : 0;
-
-  html+=`
-   <details class="service">
-    <summary style="cursor:pointer;padding:8px;">
-     <strong>📁 ${esc(customer.full_name || "Customer")}</strong>
-     <br>
-     <small>${esc(customer.email || "")}</small>
-     <br>
-     <small>${count} Documents</small>
-    </summary>
-    <hr>
-  `;
-
-  if(fileError){
-   html+="<p>Documents load nahi hue.</p>";
-  }else if(!files || !files.length){
-   html+="<p>Koi document upload nahi hai.</p>";
-  }else{
-   for(const file of files){
-    const path=customer.id+"/"+file.name;
-
-    const {data,error:linkError}=await db.storage
-     .from(LOCKER_BUCKET)
-     .createSignedUrl(path,300);
-
-    html+=`<div class="service">
-     <strong>${esc(file.name)}</strong><br>`;
-
-    if(!linkError && data?.signedUrl){
-     html+=`<a href="${esc(data.signedUrl)}"
-      target="_blank" rel="noopener">Download Document</a>`;
-    }else{
-     html+="Download link nahi bana.";
-    }
-
-    html+="</div>";
-   }
-  }
-
-  html+="</details>";
- }
-
- box.innerHTML=html;
-}
-
-// ===== DocSetu Customer Home v2 =====
-function toggleCustomerMenu(){el("customerMenu")?.classList.toggle("hidden")}
-function closeCustomerMenu(){el("customerMenu")?.classList.add("hidden")}
-function hideCustomerPanels(){
- const ids=["customerHomePanel","customerUpdatesPanel","newEnquiryBox","myEnquiriesBox","customerPaymentsBox","customerOrdersBox","makePaymentBox","customerLockerBox","customerProfileBox","customerReferralBox","orderTimelineBox"];
- ids.forEach(id=>{const n=el(id);if(n)n.classList.add("hidden")});
- closeCustomerMenu();
-}
-function showCustomerSection(section){
- hideCustomerPanels();
- const map={home:"customerHomePanel",updates:"customerUpdatesPanel",new:"newEnquiryBox",mine:"myEnquiriesBox",payments:"customerPaymentsBox",orders:"customerOrdersBox",locker:"customerLockerBox",profile:"customerProfileBox",referrals:"customerReferralBox",timeline:"orderTimelineBox"};
- const target=el(map[section]||"customerHomePanel");if(target)target.classList.remove("hidden");
- if(section==="home")loadCustomerHomeOrders();
- if(section==="new"){loadServices();}
- if(section==="mine")loadMyEnquiries();
- if(section==="payments")loadCustomerPayments();
- if(section==="orders")loadCustomerOrders();
- if(section==="locker")loadLockerDocuments();
- if(section==="profile")openCustomerProfile();
- if(section==="referrals")openReferralDashboard();
- if(section==="timeline")openOrderTimeline();
- if(section==="updates")closeCustomerMenu();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function filterCustomerServices(){
- const q=(el("customerServiceSearch")?.value||"").trim().toLowerCase();
- const hits=(allServices||[]).filter(s=>(s.name+" "+(s.description||"")).toLowerCase().includes(q));
- const box=el("customerCategoryGrid");if(!box)return;
- if(q){box.innerHTML=hits.length?hits.slice(0,12).map(s=>`<button onclick="selectServiceForEnquiry('${esc(s.name).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}')"><b>▤</b><span>${esc(s.name)}</span><small>${money(s.price)}</small></button>`).join(""):`<p class="muted">Koi matching service nahi mili.</p>`;}
- else{box.innerHTML=`<button onclick="chooseCustomerCategory('PAN')"><b>▤</b><span>PAN Card</span></button><button onclick="chooseCustomerCategory('Aadhaar')"><b>▣</b><span>Aadhaar</span></button><button onclick="chooseCustomerCategory('Family ID')"><b>⌂</b><span>Family ID / PPP</span></button><button onclick="chooseCustomerCategory('Certificate')"><b>▧</b><span>Certificates</span></button><button onclick="chooseCustomerCategory('Job')"><b>▤</b><span>Job Forms</span></button><button onclick="chooseCustomerCategory('Education')"><b>✎</b><span>Education</span></button>`;}
-}
-function chooseCustomerCategory(term){
- const input=el("customerServiceSearch");if(input)input.value=term;filterCustomerServices();
- const hits=(allServices||[]).filter(s=>(s.name+" "+(s.description||"")).toLowerCase().includes(term.toLowerCase()));
- if(hits.length===1)selectServiceForEnquiry(hits[0].name);
-}
-function selectServiceForEnquiry(name){
- showCustomerSection("new");
- const select=el("serviceSelect");if(select){select.value=name;select.dispatchEvent(new Event("change"));}
- renderSmartChecklist(name);
-}
-function renderSmartChecklist(serviceName){
- const old=el("smartChecklist");if(old)old.remove();
- const name=(serviceName||"").toLowerCase();
- let docs=["Aadhaar Card","Mobile Number","Recent Passport Size Photo"];
- if(name.includes("pan"))docs=["Aadhaar Card","Photo","Signature","Mobile Number","Email ID"];
- else if(name.includes("aadhaar"))docs=["Aadhaar Number","Registered Mobile Number","Supporting Address/Identity Proof"];
- else if(name.includes("family")||name.includes("ppp")||name.includes("parivar"))docs=["Family ID / PPP Number","Head of Family Aadhaar","Registered Mobile Number","Relevant supporting document"];
- else if(name.includes("certificate")||name.includes("income")||name.includes("caste")||name.includes("residence")||name.includes("domicile"))docs=["Aadhaar Card","Family ID / PPP","Address Proof","Income/Caste supporting proof (if applicable)"];
- else if(name.includes("job")||name.includes("form")||name.includes("recruit"))docs=["Aadhaar Card","Photo","Signature","Educational Certificates","Category Certificate (if applicable)"];
- else if(name.includes("education")||name.includes("admission")||name.includes("scholarship"))docs=["Aadhaar Card","Previous Class Marksheet","Photo","Bank Details","Category/Income Certificate (if applicable)"];
- const wrap=document.createElement("div");wrap.id="smartChecklist";wrap.className="notice";
- wrap.innerHTML='<strong>Document Checklist (please confirm)</strong><p class="muted" style="font-size:12px">Ye general checklist hai. Exact documents department/service ke rules ke hisaab se badal sakte hain.</p>'+docs.map((d,i)=>`<label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:500"><input type="checkbox" class="smart-doc-check" value="${esc(d)}" style="width:auto;margin:0">${esc(d)}</label>`).join("");
- const details=el("enquiryDetails");details?.parentNode.insertBefore(wrap,details);
-}
-async function loadCustomerHomeOrders(){
- const box=el("customerHomeOrders");if(!box||!currentUser)return;box.innerHTML='<p class="muted">Orders load ho rahe hain...</p>';
- const {data,error}=await db.from("orders").select("id,service_name,amount,payment_status,work_status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(3);
- if(error){box.textContent="Orders load nahi hue: "+error.message;return;}
- if(!data?.length){box.innerHTML=`<div class="customer-mini-order"><p>Abhi koi order nahi hai. Apna pehla kaam shuru karein.</p><button onclick="showCustomerSection('new')">New Enquiry</button></div>`;return;}
- box.innerHTML=data.map(o=>{const st=(o.work_status||"pending").toLowerCase();const pct=st.includes("completed")?100:st.includes("progress")?65:st.includes("assigned")?40:st.includes("waiting")?55:15;return `<div class="customer-mini-order"><div class="customer-mini-order-top"><strong>${esc(o.service_name||"Service")}</strong><span class="status">${esc((o.work_status||"Pending").replaceAll("_"," "))}</span></div><p>Order #${esc(o.id.slice(0,8))} · ${money(o.amount)} · ${o.created_at?new Date(o.created_at).toLocaleDateString("en-IN"):""}</p><div class="customer-progress"><span style="width:${pct}%"></span></div><div class="customer-order-actions"><button onclick="showCustomerSection('orders');showOrderDetails('${esc(o.id)}')">Track order</button><button class="secondary" onclick="repeatOrder('${esc(o.service_name)}')">Repeat service</button></div></div>`}).join("");
-}
-async function showOrderDetails(orderId){
- let parent=el("customerOrders")?.querySelector(`[data-order-id="${CSS.escape(orderId)}"]`);
- if(!parent){await loadCustomerOrders();parent=el("customerOrders")?.querySelector(`[data-order-id="${CSS.escape(orderId)}"]`);}
- if(!parent)return;
- const existing=parent.querySelector(".customer-order-detail");if(existing){existing.classList.toggle("hidden");return;}
- const card=document.createElement("div");card.className="customer-order-detail";card.textContent="Timeline load ho rahi hai...";parent.appendChild(card);
- const {data,error}=await db.from("order_status_history").select("status,note,created_at").eq("order_id",orderId).order("created_at",{ascending:true});
- if(error){card.textContent="Timeline: "+error.message;return;}
- card.innerHTML=data?.length?data.map(e=>`<div class="customer-timeline-row"><span class="customer-timeline-dot"></span><span><strong>${esc(e.status)}</strong><br>${esc(e.note||"")}<br><small>${new Date(e.created_at).toLocaleString("en-IN")}</small></span></div>`).join(""):'<p class="muted">Abhi timeline event available nahi hai.</p>';
- card.innerHTML+=`<button class="secondary" onclick="contactAssignedStaff('${esc(orderId)}')">Assigned Staff se WhatsApp</button>`;
-}
-
-async function contactAssignedStaff(orderId){
- const {data,error}=await db.rpc("customer_get_order_contact",{input_order_id:orderId});
- if(error||!data||!data.length||!data[0].staff_phone){alert("Assigned staff ka WhatsApp number abhi available nahi hai. DocSetu Support open kiya ja raha hai.");openDocSetuWhatsApp();return;}
- const staff=data[0],phone=String(staff.staff_phone).replace(/[^0-9]/g,"");
- const message=`Namaste ${staff.staff_name||""}, main DocSetu customer hoon. Mere Order ID ${orderId} ke baare mein baat karni hai.`;
- window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
-}
-function repeatOrder(serviceName){
- showCustomerSection("new");if(el("serviceSelect"))el("serviceSelect").value=serviceName;renderSmartChecklist(serviceName);
-}
-function downloadPaymentReceipt(paymentId){
- const p=(customerPaymentRecords||[]).find(x=>x.id===paymentId);if(!p||p.status!=="Verified"){alert("Verified payment receipt available nahi hai.");return;}
- const enq=(currentEnquiries||[]).find(x=>x.id===p.enquiry_id)||{};
- const html=`<!doctype html><html><head><meta charset="utf-8"><title>DocSetu Payment Receipt</title><style>body{font-family:Arial;padding:28px;color:#17365D}.receipt{max-width:600px;margin:auto;border:1px solid #dce5ef;border-radius:14px;padding:24px}h1{color:#2861A8}p{padding:8px 0;border-bottom:1px solid #edf1f5}</style></head><body><div class="receipt"><h1>DocSetu</h1><b>Your Documents. Our Assistance.</b><h2>Payment Receipt</h2><p>Receipt / Payment ID: ${esc(p.id)}</p><p>Service: ${esc(enq.service_name||"Document Service")}</p><p>Amount Paid: ${money(p.amount)}</p><p>Payment Status: ${esc(p.status)}</p><p>Transaction Reference: ${esc(p.transaction_id||"—")}</p><p>Payment Date: ${p.verified_at?new Date(p.verified_at).toLocaleString("en-IN"):new Date(p.created_at).toLocaleString("en-IN")}</p><small>This is a system-generated payment confirmation for DocSetu service assistance.</small></div><script>window.onload=()=>window.print()<\/script></body></html>`;
- const w=window.open("","_blank");if(!w){alert("Receipt popup block ho gaya. Browser popups allow karein.");return;}w.document.write(html);w.document.close();
-}
-
-async function boot(){
- if(!initClient())return;
-
- const {data:{session}}=await db.auth.getSession();
-
- if(session){
-  currentUser=session.user;
-  await loadUserProfile();
- }else{
-  showHome();
- }
-
- db.auth.onAuthStateChange((event,session)=>{
-  if(event==="PASSWORD_RECOVERY"){
-   show("resetView");
-  }
-  if(!session){
-   currentUser=null;
-   currentRole="customer";
-   setLoggedInUI(false);
-  }
- });
-}
-// ===============================
-// DOCSETU ADD STAFF FUNCTIONS
-// ===============================
-
-async function loadEligibleStaffProfiles(){
-  const select = el("addStaffUserSelect");
-  if(!select) return;
-
-  select.innerHTML = '<option value="">Loading customers...</option>';
-  msg("addStaffMessage","");
-
-  const {data: profiles,error} = await db
-    .from("profiles")
-    .select("id,full_name,email,role")
-    .order("full_name");
-
-  if(error){
-    select.innerHTML = '<option value="">Load failed</option>';
-    msg("addStaffMessage",error.message,true);
-    return;
-  }
-
-  const {data: staff,error: staffError} = await db
-    .from("staff_members")
-    .select("id");
-
-  if(staffError){
-    msg("addStaffMessage",staffError.message,true);
-    return;
-  }
-
-  const staffIds = new Set((staff||[]).map(s=>s.id));
-
-  const eligible = (profiles||[]).filter(p =>
-    p.role === "customer" && !staffIds.has(p.id)
-  );
-
-  if(!eligible.length){
-    select.innerHTML =
-      '<option value="">Koi eligible customer nahi mila</option>';
-    msg("addStaffMessage","Sabhi registered customers already Staff hain.");
-    return;
-  }
-
-  select.innerHTML =
-    '<option value="">Customer select karein</option>' +
-    eligible.map(p =>
-      `<option value="${esc(p.id)}">${esc(p.full_name||"Unnamed")} — ${esc(p.email||"")}</option>`
-    ).join("");
-
-  msg("addStaffMessage",eligible.length+" customers available.");
-}
-
-
-async function addStaffFromAdmin(){
-  const userId = el("addStaffUserSelect").value;
-  const designation = el("addStaffDesignation").value;
-  const phone = el("addStaffPhone").value.trim();
-  const phoneDigits = phone.replace(/[^0-9]/g, "");
-  const commission = Number(el("addStaffCommission").value||0);
-
-  if(!userId){
-    msg("addStaffMessage","Pehle customer account select karein.",true);
-    return;
-  }
-
-  if(!/^(?:[6-9][0-9]{9}|91[6-9][0-9]{9})$/.test(phoneDigits)){
-    msg("addStaffMessage","Staff ka valid 10-digit Indian mobile number (ya 91 ke saath) zaroor bharein.",true);
-    return;
-  }
-
-  if(!Number.isFinite(commission)||commission<0||commission>100){
-    msg("addStaffMessage","Commission 0 se 100 ke beech hona chahiye.",true);
-    return;
-  }
-
-  if(!confirm("Selected customer ko Staff banana hai? Confirm karein ki staff ne customer contact ke liye WhatsApp number share karne ki permission di hai.")){
-    return;
-  }
-
-  const btn = document.querySelector(
-    '#staffManagementBox button[onclick="addStaffFromAdmin()"]'
-  );
-
-  if(btn) btn.disabled=true;
-
-  msg("addStaffMessage","Staff account create ho raha hai...");
-
-  const {data,error} = await db.rpc("admin_add_staff",{
-    input_user_id:userId,
-    input_designation:designation,
-    input_phone:phone||null,
-    input_commission:commission
-  });
-
-  if(btn) btn.disabled=false;
-
-  if(error){
-    msg("addStaffMessage","Error: "+error.message,true);
-    return;
-  }
-
-  msg("addStaffMessage",data||"Staff successfully added!");
-
-  el("addStaffUserSelect").value="";
-  el("addStaffPhone").value="";
-  el("addStaffCommission").value="0";
-
-  await loadEligibleStaffProfiles();
-  await loadStaffMembers();
-   }
- 
-boot();
- </script>
-</body>
-</html>
